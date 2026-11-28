@@ -18,6 +18,8 @@
 # - P(x) is the same across ALL 4 trigonometric functions
 #   (both inside and outside the integrals);
 # - Solutions depend on the quasi-Fresnel integrals;
+# - G(x) appears unmodified in the free term of the final ODE (order 2):
+#   can be any function, e.g. for ODEs with a non-polynomial free term;
 
 
 ### Examples:
