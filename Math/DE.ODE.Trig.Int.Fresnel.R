@@ -4,10 +4,20 @@
 ## (the one and only)
 ##
 ## Integrals:
-## Derived from I( Trig-Fractions )
+## Derived from I( Trig )
 ## Type: Fresnel-Integrals
 ##
-## v.0.2h
+## v.0.2c
+
+
+### Solution:
+
+# y = B(x) * (sin(P(x)) * I(G(x) * cos(P(x))) - cos(P(x) * I(G(x) * sin(P(x)))));
+# Note:
+# - P(x), B(x) and G(x) are polynomials or polynomial fractions;
+# - P(x) is the same across ALL 4 trigonometric functions
+#   (both inside and outside the integrals);
+# - Solutions depend on the quasi-Fresnel integrals;
 
 
 ### Examples:
@@ -22,6 +32,7 @@
 
 # x*d2y - (n-1)*dy + K^2*x^(2*n-1)*y - K*(x+b)*x^n = 0;
 # x*d2y - (n-1)*dy + K^2*x^(2*n-1)*y - K*(x^p + b)*x^n = 0;
+# x*d2y - (n-1)*dy + K^2*x^(2*n-1)*y - K*x^n/(x^p + b) = 0;
 # x^2*d2y - (n+1)*x*dy + (K^2*x^(2*n) + (n+1))*y - K*x^(n+2) = 0;
 
 ####################
@@ -464,7 +475,7 @@ x*d2y - (n-1)*dy + Kn^2*x^(2*n-1)*y - Kn*(x+b)*x^n # = 0
 
 ###################
 
-### Extension: Gen Coefficient inside Integral
+### Gen Coefficient inside Integral
 # y = sin(k*x^n) * I((x^p+b)*cos(k*x^n)) - cos(k*x^n) * I((x^p+b)*sin(k*x^n))
 
 # Check:
@@ -487,4 +498,32 @@ x*d2y - (n-1) * dy + k^2*n^2*x^(2*n-1)*y - k*n*(x^p + b)*x^n # = 0
 # Reformulated:
 Kn = k*n;
 x*d2y - (n-1)*dy + Kn^2*x^(2*n-1)*y - Kn*(x^p + b)*x^n # = 0
+
+
+###################
+
+### Gen Coefficient inside Integral
+# y = sin(k*x^n) * I(cos(k*x^n) / (x^p+b)) - cos(k*x^n) * I(sin(k*x^n) / (x^p+b))
+
+# Check:
+n = sqrt(3); k = sqrt(2/3); p = sqrt(2); b = exp(-1/2);
+x  = 4/5 * pi; # x = x + 1E-5; # Numeric D();
+Ic = integrate(\(x) cos(k*x^n) / (x^p+b), 0, x)$value;
+Is = integrate(\(x) sin(k*x^n) / (x^p+b), 0, x)$value;
+y  = sin(k*x^n) * Ic - cos(k*x^n) * Is;
+
+### D(y)
+dy = k*n*x^(n-1)*cos(k*x^n) * Ic + k*n*x^(n-1)*sin(k*x^n) * Is;
+
+### D2(y)
+k*n*x^(n-1) / (x^p+b) - k^2*n^2*x^(2*n-2) * (sin(k*x^n) * Ic - cos(k*x^n) * Is) + (n-1) * dy / x;
+d2y = k*n*x^(n-1) / (x^p+b) - k^2*n^2*x^(2*n-2) * y + (n-1) * dy / x;
+
+### ODE:
+x*d2y - (n-1) * dy + k^2*n^2*x^(2*n-1) * y - k*n*x^n / (x^p+b) # = 0;
+
+
+# Reformulated:
+Kn = k*n;
+x*d2y - (n-1)*dy + Kn^2*x^(2*n-1)*y - Kn*x^n/(x^p + b) # = 0
 
