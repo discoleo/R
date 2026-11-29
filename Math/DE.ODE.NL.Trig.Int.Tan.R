@@ -6,12 +6,13 @@
 ## NL ODE: Derived from I( Trig )
 ## Type: Tan-Integrals
 ##
-## v.0.2a
+## v.0.2b
 
 
 ### Examples:
 
 # x^2*d2y - 2*k*x^2 * dy^2 + 4*k*x*y*dy - 2*x*dy - 2*k*y^2 + 2*y - 2*k*x^4 = 0;
+# x^2*d2y - K*x^(n-2)*(x*dy - y)^2 - 2*(x*dy - y) - K*x^(n+2) = 0;
 
 
 ####################
@@ -108,4 +109,28 @@ line.tan(x.px*2.08, dx=1.6, p=y, dp=dy, b=b, k=k)
 #
 curve(dy(x, b=b, k=k), add=T, col="green")
 line.tan(x.px*1.7, dx=1.5, p=dy, dp=d2y, b=b, k=k, col="orange")
+
+
+#########################
+
+### y = x * I(tan(k*x^n))
+
+# Check:
+x = 1/5 * pi; # x = x + 1E-5; # Numeric D();
+n = sqrt(2); k = 1/sqrt(3); 
+It = integrate(\(x) tan(k*x^n), 0, x)$value;
+y  = x * It;
+dy = y/x + x*tan(k*x^n);
+d2y = 2*tan(k*x^n) + k*n*x^n*tan(k*x^n)^2 + k*n*x^n;
+
+### D(y)
+dy - y/x - x*tan(k*x^n) # = 0
+x*dy - y - x^2*tan(k*x^n) # = 0
+
+### D2(y)
+x*d2y - 2*x*tan(k*x^n) - k*n*x^(n+1)*tan(k*x^n)^2 - k*n*x^(n+1) # = 0
+x^2*d2y - 2*(x*dy - y) - k*n*x^(n-2)*(x*dy - y)^2 - k*n*x^(n+2) # = 0
+
+### ODE:
+x^2*d2y - k*n*x^(n-2)*(x*dy - y)^2 - 2*(x*dy - y) - k*n*x^(n+2) # = 0
 
