@@ -6,7 +6,7 @@
 ## NL ODE: Derived from I( Trig )
 ## Type: Tan-Integrals
 ##
-## v.0.2c
+## v.0.2d
 
 
 ### Examples:
@@ -14,6 +14,8 @@
 # x^2*d2y - 2*k*x^2 * dy^2 + 4*k*x*y*dy - 2*x*dy - 2*k*y^2 + 2*y - 2*k*x^4 = 0;
 # x^2*d2y - K*x^(n-2)*(x*dy - y)^2 - 2*(x*dy - y) - K*x^(n+2) = 0;
 # x^2*d2y - K*x^(n-p)*(x*dy - y)^2 - p*(x*dy - y) - K*x^(n+p) = 0;
+
+# x^2*d2y - K*x^(n-p)*(x*dy - 2*y)^2 - (p+1)*x*dy + 2*p*y - K*x^(n+p) = 0;
 
 
 ####################
@@ -165,7 +167,35 @@ x^2*d2y - K*x^(n-p2) * (x*dy - y)^2 - p2*(x*dy - y) - K*x^(n+p2) # = 0
 
 ### Special Cases:
 
-### Case: n = p+2;
-K = k*(p+2);
-x^2*d2y - K*(x*dy - y)^2 - (p+2)*(x*dy - y) - K*x^(2*p+4) # = 0
+### Case: p = n-2;
+K = k*n;
+x^2*d2y - K*(x*dy - y)^2 - n*(x*dy - y) - K*x^(2*n) # = 0
+
+
+#########################
+
+### y = x^2 * I(x^p * tan(k*x^n))
+
+# Check:
+n = sqrt(2); p = exp(1/2); k = 1/sqrt(3);
+x = 1/5 * pi; # x = x + 1E-5; # Numeric D();
+It = integrate(\(x) x^p * tan(k*x^n), 0, x)$value;
+y  = x^2 * It;
+dy = 2*y/x + x^(p+2) * tan(k*x^n);
+d2y = ((p+4)*x*dy - 2*(p+3)*y) / x^2 + k*n*x^(n+p+1) * (tan(k*x^n)^2 + 1);
+
+### D(y)
+dy - 2*y/x - x^(p+2) * tan(k*x^n) # = 0
+x*dy - 2*y - x^(p+3) * tan(k*x^n) # = 0
+
+### D2(y)
+x*d2y - dy - (p+3)*(x*dy - 2*y) / x - k*n*x^(n+p+2) * (tan(k*x^n)^2 + 1) # = 0
+x^2*d2y - (p+4)*x*dy + 2*(p+3)*y - k*n*x^(n+p+3) * (tan(k*x^n)^2 + 1) # = 0
+
+### ODE:
+x^2*d2y - k*n*x^(n-p-3) * (x*dy - 2*y)^2 - (p+4)*x*dy + 2*(p+3)*y - k*n*x^(n+p+3) # = 0
+
+# Reformulated:
+K = k*n; pj = p+3;
+x^2*d2y - K*x^(n-pj) * (x*dy - 2*y)^2 - (pj+1)*x*dy + 2*pj*y - K*x^(n+pj) # = 0
 
