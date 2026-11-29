@@ -6,7 +6,7 @@
 ## NL ODE: Derived from I( Trig )
 ## Type: Tan-Integrals
 ##
-## v.0.2d
+## v.0.3a
 
 
 ### Examples:
@@ -16,6 +16,9 @@
 # x^2*d2y - K*x^(n-p)*(x*dy - y)^2 - p*(x*dy - y) - K*x^(n+p) = 0;
 
 # x^2*d2y - K*x^(n-p)*(x*dy - 2*y)^2 - (p+1)*x*dy + 2*p*y - K*x^(n+p) = 0;
+
+# Mixed EXP * Trig:
+# x*d2y - K*x^(n-p)*(dy + w*y)^2 + (w*x - p)*dy - p*w*y - K*x^(n+p) = 0;
 
 
 ####################
@@ -198,4 +201,29 @@ x^2*d2y - k*n*x^(n-p-3) * (x*dy - 2*y)^2 - (p+4)*x*dy + 2*(p+3)*y - k*n*x^(n+p+3
 # Reformulated:
 K = k*n; pj = p+3;
 x^2*d2y - K*x^(n-pj) * (x*dy - 2*y)^2 - (pj+1)*x*dy + 2*pj*y - K*x^(n+pj) # = 0
+
+
+#########################
+#########################
+
+### w. EXP
+
+### y = exp(-w*x) * I(x^p * tan(k*x^n) * exp(w*x))
+
+# Check:
+n = sqrt(2); p = exp(1/2); k = sqrt(3); w = - sqrt(2);
+x = 1/5 * pi; # x = x + 1E-5; # Numeric D();
+It = integrate(\(x) x^p * tan(k*x^n) * exp(w*x), 0, x)$value;
+y  = exp(-w*x) * It;
+dy = -w*y + x^p * tan(k*x^n);
+d2y = -w*dy + p*(dy + w*y)/x + n*k*x^(n+p-1) * (tan(k*x^n)^2 + 1);
+
+### D(y)
+dy + w*y - x^p * tan(k*x^n) # = 0
+
+### D2(y)
+d2y + w*dy - p*(dy + w*y)/x - n*k*x^(n+p-1) * (tan(k*x^n)^2 + 1) # = 0
+
+### ODE:
+x*d2y - n*k*x^(n-p) * (dy + w*y)^2 + (w*x - p)*dy - p*w*y - n*k*x^(n+p) # = 0
 
