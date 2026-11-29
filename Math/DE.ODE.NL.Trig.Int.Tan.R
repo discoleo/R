@@ -9,6 +9,10 @@
 ## v.0.2a
 
 
+### Examples:
+
+# x^2*d2y - 2*k*x^2 * dy^2 + 4*k*x*y*dy - 2*x*dy - 2*k*y^2 + 2*y - 2*k*x^4 = 0;
+
 
 ####################
 
@@ -23,18 +27,33 @@ source("DE.ODE.Helper.R")
 
 ### y = x * I(tan(k*x^2)) + F0(x)
 
+# Check:
+x  = 1/5 * pi; k = 1/sqrt(3); # x = x + 1E-5; # Numeric D();
+f0 = 2*sqrt(x); df0 = 1/sqrt(x); d2f0 = - x^(-3/2) / 2;
+#  f0 = 0; df0 = 0; d2f0 = 0;
+It = integrate(\(x) tan(k*x^2), 0, x)$value;
+y  = x * It + f0;
+dy = (y - f0)/x + x*tan(k*x^2) + df0;
+
 ### D(y)
-(y - f0)/x + x*tan(k*x^2) + df0;
-### x*dy =
-(y - f0) + x^2*tan(k*x^2) + x*df0;
+dy - (y - f0)/x - x*tan(k*x^2) - df0 # = 0
+x*dy - (y - f0) - x^2*tan(k*x^2) - x*df0 # = 0
 
 ### D2(y)
-# x*d2y + dy =
-dy + 2*x*tan(k*x^2) + 2*k*x^3*(tan(k*x^2)^2 + 1) + x*d2f0
-# x*d2y =
-2*x*tan(k*x^2) + 2*k*x^3*tan(k*x^2)^2 + 2*k*x^3 + x*d2f0
-# x^2*d2y =
-2*(x*dy - y + f0 - x*df0) + 2*k*(x*dy - y + f0 - x*df0)^2 + 2*k*x^4 + x^2*d2f0
+x*d2y - 2*x*tan(k*x^2) - 2*k*x^3*(tan(k*x^2)^2 + 1) - x*d2f0 # = 0
+x^2*d2y - 2*(x*dy - y + f0 - x*df0) - 2*k*(x*dy - y + f0 - x*df0)^2 - 2*k*x^4 - x^2*d2f0 # = 0
+x^2*d2y - 2*x*dy + 2*(y - f0) - 2*k*(x*dy - (y - f0) - x*df0)^2 - 2*k*x^4 - x^2*d2f0 + 2*x*df0 # = 0
+
+### ODE:
+x^2*d2y - 2*k*x^2 * dy^2 + 4*k*x * (y-f0)*dy + 4*k*df0*x^2 * dy - 2*x*dy +
+	- 2*k*(y - f0)^2 - (4*k*x*df0 - 2) * (y-f0) +
+	- 2*k*x^4 - (2*k*df0^2 + d2f0)*x^2 + 2*x*df0 # = 0
+
+
+### Special Cases:
+
+### Homogenous: f0 = 0
+x^2*d2y - 2*k*x^2 * dy^2 + 4*k*x * y*dy - 2*x*dy - 2*k*y^2 + 2*y - 2*k*x^4 # = 0
 
 
 ### Solution & Plot:
