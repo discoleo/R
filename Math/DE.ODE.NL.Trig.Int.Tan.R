@@ -6,7 +6,7 @@
 ## NL ODE: Derived from I( Trig )
 ## Type: Tan-Integrals
 ##
-## v.0.3a
+## v.0.3b
 
 
 ### Examples:
@@ -19,6 +19,8 @@
 
 # Mixed EXP * Trig:
 # x*d2y - K*x^(n-p)*(dy + w*y)^2 + (w*x - p)*dy - p*w*y - K*x^(n+p) = 0;
+# x*d2y - K*x^(n-p)*(dy + w*x*y)^2 + (w*x^2 - p)*dy - w*(p-1)*x*y - K*x^(n+p) = 0;
+# x*d2y - K*x^(n-p)*(dy + w*x^m*y)^2 + (w*x^(m+1) - p)*dy - w*(p-m)*x^m*y - K*x^(n+p) # = 0
 
 
 ####################
@@ -206,7 +208,7 @@ x^2*d2y - K*x^(n-pj) * (x*dy - 2*y)^2 - (pj+1)*x*dy + 2*pj*y - K*x^(n+pj) # = 0
 #########################
 #########################
 
-### w. EXP
+### w. Coupled EXP
 
 ### y = exp(-w*x) * I(x^p * tan(k*x^n) * exp(w*x))
 
@@ -226,4 +228,55 @@ d2y + w*dy - p*(dy + w*y)/x - n*k*x^(n+p-1) * (tan(k*x^n)^2 + 1) # = 0
 
 ### ODE:
 x*d2y - n*k*x^(n-p) * (dy + w*y)^2 + (w*x - p)*dy - p*w*y - n*k*x^(n+p) # = 0
+
+
+#########################
+
+### y = exp(-w*x^2) * I(x^p * tan(k*x^n) * exp(w*x^2))
+
+# Check:
+n = sqrt(2); p = exp(1/2); k = sqrt(3); w = - sqrt(2);
+x = 1/5 * pi; # x = x + 1E-5; # Numeric D();
+It = integrate(\(x) x^p * tan(k*x^n) * exp(w*x^2), 0, x)$value;
+y  = exp(-w*x^2) * It;
+dy = -2*w*x*y + x^p * tan(k*x^n);
+d2y = p*(dy + 2*w*x*y) / x - 2*w*x*dy - 2*w*y + k*n*x^(n+p-1) * (tan(k*x^n)^2 + 1);
+
+### D(y)
+dy + 2*w*x*y - x^p * tan(k*x^n) # = 0
+
+### D2(y)
+d2y + 2*w*x*dy + 2*w*y - p*(dy + 2*w*x*y) / x - k*n*x^(n+p-1) * (tan(k*x^n)^2 + 1) # = 0
+x*d2y + (2*w*x^2 - p)*dy - 2*w*(p-1)*x*y - k*n*x^(n+p) * (tan(k*x^n)^2 + 1) # = 0
+
+### ODE:
+x*d2y - k*n*x^(n-p) * (dy + 2*w*x*y)^2 + (2*w*x^2 - p)*dy - 2*w*(p-1)*x*y - k*n*x^(n+p) # = 0
+
+
+#########################
+
+### y = exp(-w*x^m) * I(x^p * tan(k*x^n) * exp(w*x^m))
+
+# Check:
+n = sqrt(2); p = exp(1/2); m = 1/sqrt(2); k = sqrt(3); w = - sqrt(2);
+x = 1/5 * pi; # x = x + 1E-5; # Numeric D();
+It = integrate(\(x) x^p * tan(k*x^n) * exp(w*x^m), 0, x)$value;
+y  = exp(-w*x^m) * It;
+dy = -m*w*x^(m-1)*y + x^p * tan(k*x^n);
+d2y = - ((m*w*x^m - p)*dy - m*w*(p-m+1)*x^(m-1)*y - k*n*x^(n+p) * (tan(k*x^n)^2 + 1)) / x;
+
+### D(y)
+dy + m*w*x^(m-1)*y - x^p * tan(k*x^n) # = 0
+
+### D2(y)
+d2y + m*w*x^(m-1)*dy + m*(m-1)*w*x^(m-2)*y +
+	- p*(dy + m*w*x^(m-1)*y) / x - k*n*x^(n+p-1) * (tan(k*x^n)^2 + 1) # = 0
+x*d2y + (m*w*x^m - p)*dy - m*w*(p-m+1)*x^(m-1)*y - k*n*x^(n+p) * (tan(k*x^n)^2 + 1) # = 0
+
+### ODE:
+x*d2y - k*n*x^(n-p) * (dy + w*m*x^(m-1)*y)^2 + (w*m*x^m - p)*dy - w*m*(p-m+1)*x^(m-1)*y - k*n*x^(n+p) # = 0
+
+# Reformulated:
+K = k*n; W = w*m; M = m-1;
+x*d2y - K*x^(n-p) * (dy + W*x^M*y)^2 + (W*x^(M+1) - p)*dy - W*(p-M)*x^M*y - K*x^(n+p) # = 0
 
