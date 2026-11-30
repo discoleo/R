@@ -9,11 +9,19 @@
 ### draft v.0.1d
 
 
+# Note:
+# - Actual Radicals are in file:
+#   Integrals.Fractions.Unity.Radicals.R;
+# - These were some early experiments with Line-Integrals;
+
+
 ###########################
 
 ###########################
 ### I ( sqrt(x^n + 1) ) ###
 ###########################
+
+library(pracma)
 
 ### n = 3
 ### I( sqrt(x^3 + 1) )
