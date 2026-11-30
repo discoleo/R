@@ -8,6 +8,11 @@ n = pi;
 integrate(\(x) x^(-1/n) * (1-x)^(-1/n), 0, 1/2)
 beta(1/2, 1-1/n) / 2^(2 - 2/n);
 
+### on [1/2, 1]
+integrate(\(x) x^(-1/n) * (1-x)^(-1/n), 1/2, 1)
+beta(1-1/n, 1-1/n) - beta(1/2, 1-1/n) / 2^(2 - 2/n);
+
+
 ### Individual Cases:
 
 ###
