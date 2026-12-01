@@ -98,6 +98,16 @@ lm.C2line = function(x, y, xyC) {
 	return(data.frame(a = a, b = b));
 }
 
+### Predictions
+predict.circle = function(fit, x, y) {
+	Cxy = fit$C;
+	phi.fit = atan2(x - Cxy[1], y - Cxy[2]);
+	# Predicted:
+	xPred = fit$R * sin(phi.fit) + Cxy[1];
+	yPred = fit$R * cos(phi.fit) + Cxy[2];
+	list(xPred=xPred, yPred=yPred);
+}
+
 # Distance to Line
 dist.line = function(x, y, a, b) {
 	if(missing(b)) {
