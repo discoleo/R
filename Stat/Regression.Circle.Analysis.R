@@ -116,3 +116,41 @@ dependency(x, y, xPred, yPred)
 # Note:
 # (Always) >= 0.90 when n <= 300;
 
+
+################
+
+### Ex 3: Quasi-Random, approaching Line
+n = 30; # n = 100; # n = 300;
+r = 10; sc = 3; # Scale for X;
+x0 = 5; y0 = 2;
+# Random data:
+x = x0 + sc * r * runif(n);
+y = y0 + r * runif(n);
+
+# Fit
+fit = lm.circle(x, y);
+Cxy = fit$C;
+# Predicted:
+pred  = predict.circle(fit, x, y);
+xPred = pred$xPred;
+yPred = pred$yPred;
+
+# Plot:
+plot(x, y, xlim = range(x) + c(-1,1), ylim=range(y) + c(-1,1), asp=1)
+lines.circle(fit$R, fit$C, col = "#C28092D2")
+points(xPred, yPred, col = "red")
+# Orthogonal Line to Mean Vector
+ortho = lm.C2OrthoLine(xPred, yPred, Cxy);
+lines.coef(ortho, col = "#D2C292");
+dist.line(xPred, yPred, ortho);
+# Line though C:
+cLine = lm.C2line(xPred, yPred, Cxy);
+lines.coef(cLine, col = "green");
+
+
+### Goodness of Fit
+dependency(x, y, xPred, yPred)
+
+# Note:
+# >= 0.89 (and often >= 0.90) when n <= 300;
+
