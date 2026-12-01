@@ -7,7 +7,7 @@
 ### Asymmetric Derived from Ht/Symmetric
 ### Transform: Fractions
 ###
-### draft v.0.1a
+### draft v.0.1b
 
 
 #######################
@@ -17,7 +17,7 @@
 source("Polynomials.Helper.R")
 
 
-#######################
+########################
 
 
 ########################
@@ -95,4 +95,39 @@ test.S2AsymFr.P2(sol, R=R, b=b)
 # y => y / (x + f2);
 
 # TODO
+
+
+###################
+###################
+
+
+### Base System: P[3]
+# x^3 = b*y + R
+# y^3 = b*x + R
+
+### Transform:
+# x0 => (x+y - 1)/y;
+# y0 => (y-x + 1)/x;
+
+# Check:
+x0 = sqrt(2); y0 = sqrt(3);
+b  = - (x0^3 - y0^3) / (x0-y0);
+R  = x0^3 - b*y0;
+#
+div = (x0-1)*(y0+1) - 1;
+x = (x0-2) / div;
+y = - y0 / div;
+x - (x0-1)*y - 1 # = 0
+(y0+1)*x - y - 1 # = 0
+
+
+# Tr =>
+(x+y-1)^3*x - b*(y-x+1)*y^3 - R*x*y^3 # = 0
+(y-x+1)^3*y - b*(x+y-1)*x^3 - R*x^3*y # = 0
+
+### System:
+x^4 - b*y^4 + 3*x^3*y - (R-b-1)*x*y^3 + 3*x^2*y^2 +
+	- 3*x^3 - b*y^3 - 6*x^2*y - 3*x*y^2 + 3*x^2 + 3*x*y - x # = 0
+b*x^4 - y^4 + (R+b+1)*x^3*y + 3*x*y^3 - 3*x^2*y^2 +
+	- b*x^3 - 3*y^3 - 3*x^2*y + 6*x*y^2 - 3*y^2 + 3*x*y - y # = 0
 
