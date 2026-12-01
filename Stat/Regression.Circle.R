@@ -112,6 +112,13 @@ lines.circle = function(r, centre = c(0,0), ..., n = 33) {
 	lines(x, y, ...);
 	invisible(cbind(x,y));
 }
+lines.coef = function(coef, col, ...) {
+	a = coef$a; b = coef$b;
+	for(id in seq_along(b)) {
+		abline(coef = c(b[[id]], a[[id]]), col = col, ...);
+	}
+	invisible();
+}
 
 
 ####################
@@ -148,12 +155,11 @@ lines(rbind(Cxy, fit$R*Vm + Cxy), col = "purple", lwd=2)
 sqrt(sum(Vm^2)); # Multiples of R;
 # Orthogonal Line to Mean Vector
 ortho = lm.C2OrthoLine(xPred, yPred, Cxy);
-abline(coef = c(ortho$b, ortho$a), col = "orange");
+lines.coef(ortho, col = "#D2C292");
 dist.line(xPred, yPred, ortho);
 # Line though C:
 cLine = lm.C2line(xPred, yPred, Cxy);
-abline(coef = c(cLine$b[1], cLine$a[1]), col = "green");
-abline(coef = c(cLine$b[2], cLine$a[2]), col = "green");
+lines.coef(cLine, col = "green");
 
 
 
@@ -182,12 +188,11 @@ lines.circle(fit$R, fit$C, col = "#C28092D2")
 points(xPred, yPred, col = "red")
 # Orthogonal Line to Mean Vector
 ortho = lm.C2OrthoLine(xPred, yPred, Cxy);
-abline(coef = c(ortho$b, ortho$a), col = "#D2C292");
+lines.coef(ortho, col = "#D2C292");
 dist.line(xPred, yPred, ortho);
 # Line though C:
 cLine = lm.C2line(xPred, yPred, Cxy);
-abline(coef = c(cLine$b[1], cLine$a[1]), col = "green");
-abline(coef = c(cLine$b[2], cLine$a[2]), col = "green");
+lines.coef(cLine, col = "green");
 
 
 #########
@@ -215,12 +220,11 @@ lines.circle(fit$R, fit$C, col = "#C28092D2")
 points(xPred, yPred, col = "red")
 # Orthogonal Line to Mean Vector
 ortho = lm.C2OrthoLine(xPred, yPred, Cxy);
-abline(coef = c(ortho$b, ortho$a), col = "#D2C292");
+lines.coef(ortho, col = "#D2C292");
 dist.line(xPred, yPred, ortho);
 # Line though C:
 cLine = lm.C2line(xPred, yPred, Cxy);
-abline(coef = c(cLine$b[1], cLine$a[1]), col = "green");
-abline(coef = c(cLine$b[2], cLine$a[2]), col = "green");
+lines.coef(cLine, col = "green");
 
 
 ### Higher-Order Correlations
@@ -376,6 +380,17 @@ div = (S3x - 3*S2x*x0 + 3*Sx*x0^2 - n*x0^3)*(S3y - 3*S2y*y0 + 3*Sy*y0^2 - n*y0^3
 1/b^2 # ~=
 ((S3x - 3*S2x*x0 + 3*Sx*x0^2 - n*x0^3)*(Sy - n*y0) +
 	- (S2xy -2*Sxy*x0 + Sy*x0^2 - S2x*y0 + 2*Sx*x0*y0 - n*x0^2*y0)*(Sx - n*x0)) / div;
+
+div # ==
+(Sy*S2y - n*S3y) * x0^3 + (Sx*S2x - n*S3x) * y0^3 +
+	+ 2*(n*S2y - Sy^2) * x0^3*y0 + 2*(n*S2x - Sx^2) * x0*y0^3 + 
++ 4*(Sx*Sy - n*Sxy) * x0^2*y0^2 +
++ (6*Sy*Sxy + n*S2yx - 7*Sx*S2y) * x0^2*y0 + (6*Sx*Sxy + n*S2xy - 7*Sy*S2x) * x0*y0^2 +
++ (3*Sx*S3y - 2*S2y*Sxy - Sy*S2yx) * x0^2 + (3*Sy*S3x - 2*S2x*Sxy - Sx*S2xy) * y0^2 +
+- (4*Sxy^2 + 2*Sx*S2yx + 2*Sy*S2xy - 8*S2y*S2x) * x0*y0 +
++ (2*Sxy*S2yx + S2y*S2xy - 3*S2x*S3y) * x0 + (2*Sxy*S2xy  + S2x*S2yx - 3*S2y*S3x) * y0 +
+ + S3x*S3y - S2xy*S2yx;
+
 
 # =>
 a2nodiv = a2r * div; b2nodiv = b2r * div;
