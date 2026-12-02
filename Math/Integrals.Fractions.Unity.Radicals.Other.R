@@ -155,3 +155,20 @@ pi / cos(pi/8) * 2^(3/4) / 8;
 integrate(\(x) x^2 * sqrt(1-x^2) / (x^4+1), 0, 1, rel.tol=1E-13)
 pi * sin(3*pi/8) * 2^(1/4) / 2 - pi/2;
 
+
+### I( sqrt(1-x) / (x^4+1) )
+integrate(\(x) sqrt(1-x) / (x^4+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) 2*x^2 / ((1-x^2)^4+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) x^2 * Im(1/ ((1-x^2)^2-1i) - 1/ ((1-x^2)^2+1i)), 0, 1, rel.tol=1E-13)
+integrate(\(x) x^2 * Im((1/ (1-x^2-exp(pi*1i/4)) - 1/(1-x^2+exp(pi*1i/4))) / (2*exp(pi*1i/4)) +
+	- (1/(1-x^2-exp(pi*3i/4)) - 1/(1-x^2+exp(pi*3i/4))) / (2*exp(pi*3i/4))), 0, 1);
+integrate(\(x) 1/2 * Im(((exp(-pi*1i/4)-1)/(1-x^2-exp(pi*1i/4)) - (exp(-pi*1i/4)+1)/(1-x^2+exp(pi*1i/4))) +
+	- ((exp(-pi*3i/4)-1)/(1-x^2-exp(pi*3i/4)) - (exp(-pi*3i/4)+1)/(1-x^2+exp(pi*3i/4)))), 0, 1);
+integrate(\(x) Im(((exp(-pi*1i/4)-1)/(1-x^2-exp(pi*1i/4)) - (exp(-pi*1i/4)+1)/(1-x^2+exp(pi*1i/4)))), 0, 1);
+integrate(\(x) sqrt(2)/2 * Im((1-sqrt(2)-1i)/(1-x^2-exp(pi*1i/4)) +
+	- (1+sqrt(2)-1i)/(1-x^2+exp(pi*1i/4))), 0, 1);
+sqrt(2)/2 * Im((1-sqrt(2)-1i)/sqrt(1-exp(pi*1i/4)) * log((sqrt(1-exp(pi*1i/4)) + 1) / sqrt(1-exp(pi*1i/4) - 1)) +
+	- (1+sqrt(2)-1i)/sqrt(1+exp(pi*1i/4)) * log((sqrt(1+exp(pi*1i/4)) + 1) / sqrt(1+exp(pi*1i/4) - 1)));
+
+# TODO: simplify;
+
