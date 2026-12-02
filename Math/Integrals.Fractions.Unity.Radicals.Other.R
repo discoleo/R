@@ -141,3 +141,17 @@ integrate(\(x) 1/(1+x^3), 0, up)
 diff(x/(1+x^3)) + integrate(\(x) 3*x^3/(1+x^3)^2, 0, up)$value
 diff(x/(1+x^3)) + integrate(\(x) 3/(1+x^3) - 3/(1+x^3)^2, 0, up)$value
 
+
+#################
+#################
+
+### Fractions
+
+### I( sqrt(1-x^2) / (x^4+1) )
+integrate(\(x) sqrt(1-x^2) / (x^4+1), 0, 1, rel.tol=1E-13)
+pi / cos(pi/8) * 2^(3/4) / 8;
+
+### I( x^2 * sqrt(1-x^2) / (x^4+1) )
+integrate(\(x) x^2 * sqrt(1-x^2) / (x^4+1), 0, 1, rel.tol=1E-13)
+pi * sin(3*pi/8) * 2^(1/4) / 2 - pi/2;
+
