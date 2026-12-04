@@ -147,6 +147,34 @@ diff(x/(1+x^3)) + integrate(\(x) 3/(1+x^3) - 3/(1+x^3)^2, 0, up)$value
 
 ### Fractions
 
+
+### Power = 3
+
+### I( sqrt(1-x) / (x^3+1) )
+integrate(\(x) sqrt(1-x) / (x^3+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) 2*x^2 / ((1-x^2)^3+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) 2/3 * x^2 * (1/ ((1-x^2)+1) +
+	- (1-x^2 - 2)/ ((1-x^2)^2-(1-x^2)+1)), 0, 1, rel.tol=1E-13);
+integrate(\(x) 2/3 * (2/ (2-x^2) - 1 +
+	+ x^2*(x^2 + 1)/ ((1-x^2)^2-(1-x^2)+1)), 0, 1, rel.tol=1E-13);
+integrate(\(x) 4/3 / (2-x^2) - 2/3 + 2*sqrt(3)/9 *
+	x^2*(x^2+1) * Im(1/(x^2 - 1/2-sin(2*pi/3)*1i) - 1/(x^2 - 1/2+sin(2*pi/3)*1i)), 0, 1);
+integrate(\(x) 4/3 / (2-x^2) + 2*sqrt(3)/9 *
+	Im((1/2+sin(2*pi/3)*1i)*(3/2+sin(2*pi/3)*1i)/(x^2 - 1/2-sin(2*pi/3)*1i) +
+	- (1/2-sin(2*pi/3)*1i)*(3/2-sin(2*pi/3)*1i)/(x^2 - 1/2+sin(2*pi/3)*1i)), 0, 1);
+integrate(\(x) sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) + 2*sqrt(3)/9 *
+	Im(exp(1i*pi/3)*(3/2+sin(2*pi/3)*1i)/(x^2 - exp(1i*pi/3)) +
+	- exp(-1i*pi/3)*(3/2-sin(2*pi/3)*1i)/(x^2 - exp(-1i*pi/3))), 0, 1);
+integrate(\(x) sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) + sqrt(3)/9 *
+	Im(exp(1i*pi/6)*(3/2+sin(2*pi/3)*1i) * (1/(x - exp(1i*pi/6)) - 1/(x + exp(1i*pi/6))) +
+	- exp(-1i*pi/6)*(3/2-sin(2*pi/3)*1i) * (1/(x - exp(-1i*pi/6)) - 1/(x + exp(-1i*pi/6)))), 0, 1);
+sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) - sqrt(3)/9 * Im(
+	+ exp(pi*1i/6)*(3/2+sin(2*pi/3)*1i) * log(-(1 + exp(1i*pi/6)) / (1 - exp(1i*pi/6))) +
+	- exp(-pi*1i/6)*(3/2-sin(2*pi/3)*1i) * log(-(1 + exp(-1i*pi/6)) / (1 - exp(-1i*pi/6))) );
+
+
+### Power = 4
+
 ### I( sqrt(1-x^2) / (x^4+1) )
 integrate(\(x) sqrt(1-x^2) / (x^4+1), 0, 1, rel.tol=1E-13)
 pi / cos(pi/8) * 2^(3/4) / 8;
