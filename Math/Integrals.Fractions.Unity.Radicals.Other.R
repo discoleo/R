@@ -14,6 +14,10 @@
 
 ####################
 
+### Helper Constants
+Euler   = 0.577215664901532860606512090;
+Catalan = 0.915965594177219015054603514;
+
 ### Helper Functions
 
 ### I( 1 / (sin(x) + a) )
@@ -221,6 +225,18 @@ Im( + (exp(1i*pi/3)-1) * int.sinfr(c(pi/2,0), - exp(1i*pi/3)) +
 	- (exp(-1i*pi/3)-1) * int.sinfr(c(pi/2,0), - exp(-1i*pi/3)) ) / sin(pi/3) / 2;
 
 # TODO: simplify;
+
+
+### I( x * sqrt(1-x^2) / (x^3+1) )
+integrate(\(x) x * sqrt(1-x^2) / (x^3+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) sin(x) * cos(x)^2 / (sin(x)^3+1), 0, pi/2, rel.tol=1E-13)
+integrate(\(x) -1/2/sin(pi/3) * sin(x) * Im((exp(1i*pi/3)-1)/(sin(x) - exp(1i*pi/3)) +
+	- (exp(-1i*pi/3)-1)/(sin(x) - exp(-1i*pi/3))), 0, pi/2);
+integrate(\(x) -1 - 1/2/sin(pi/3) * Im(
+	+ (exp(1i*pi/3)-1)*exp(1i*pi/3)   / (sin(x) - exp(1i*pi/3)) +
+	- (exp(-1i*pi/3)-1)*exp(-1i*pi/3) / (sin(x) - exp(-1i*pi/3))), 0, pi/2);
+Im( + exp(1i*pi/3)*(exp(1i*pi/3)-1)   * int.sinfr(c(pi/2,0), - exp(1i*pi/3)) +
+	- exp(-1i*pi/3)*(exp(-1i*pi/3)-1) * int.sinfr(c(pi/2,0), - exp(-1i*pi/3)) ) / sin(pi/3) / 2 - pi/2;
 
 
 ### Power = 4
