@@ -12,6 +12,25 @@
 #   Integrals.Fractions.Unity.Radicals.R;
 
 
+####################
+
+### Helper Functions
+
+### I( 1 / (sin(x) + a) )
+# - evaluated at x;
+# - see file: Integrals.Trig.Fractions.R;
+int.sinfr = function(x, a, sg = NULL) {
+	if(a == 1) {
+		r = 2*sin(x/2) / (sin(x/2) + cos(x/2));
+		return(diff(r));
+	}
+	# with fractions; alternative: atan;
+	a.inv = 1/a; a.sqi = sqrt(as.complex(1 - a.inv^2));
+	r.atn = atan((tan(x/2) + a.inv) / a.sqi);
+	r = 2*a.inv / a.sqi * diff(r.atn);
+	return(r);
+}
+
 ##########################
 ##########################
 
@@ -187,6 +206,21 @@ integrate(\(x) 4/3 / (x^2-2) - 2*sqrt(3)/9 *
 sqrt(2)/3 * log((sqrt(2)-1)/(sqrt(2)+1)) - sqrt(3)/9 *
 	Im(exp(1i*pi/6)*(3/2+sin(2*pi/3)*1i)*(exp(1i*pi/3)-1)  * log(-(1 - exp(1i*pi/6)) / (1 + exp(1i*pi/6))) +
 	- exp(-1i*pi/6)*(3/2-sin(2*pi/3)*1i)*(exp(-1i*pi/3)-1) * log(-(1 - exp(-1i*pi/6)) / (1 + exp(-1i*pi/6))) );
+
+
+### I( sqrt(1-x^2) / (x^3+1) )
+integrate(\(x) sqrt(1-x^2) / (x^3+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) cos(x)^2 / (sin(x)^3+1), 0, pi/2, rel.tol=1E-13)
+integrate(\(x) cos(x)^2 * (1/(sin(x)+1) - (sin(x)-2)/(sin(x)^2-sin(x)+1)) / 3, 0, pi/2, rel.tol=1E-13)
+integrate(\(x) 1/3 - sin(x)/3 - cos(x)^2 * (sin(x)-2)/(sin(x)^2-sin(x)+1) / 3, 0, pi/2, rel.tol=1E-13)
+integrate(\(x) (1 - sin(x)) / (sin(x)^2-sin(x)+1), 0, pi/2);
+integrate(\(x) 1/2/sin(pi/3) * (1 - sin(x)) * Im(1/(sin(x) - exp(1i*pi/3)) - 1/(sin(x) - exp(-1i*pi/3))), 0, pi/2);
+integrate(\(x) -1/2/sin(pi/3) * Im((exp(1i*pi/3)-1)/(sin(x) - exp(1i*pi/3)) +
+	- (exp(-1i*pi/3)-1)/(sin(x) - exp(-1i*pi/3))), 0, pi/2);
+Im( + (exp(1i*pi/3)-1) * int.sinfr(c(pi/2,0), - exp(1i*pi/3)) +
+	- (exp(-1i*pi/3)-1) * int.sinfr(c(pi/2,0), - exp(-1i*pi/3)) ) / sin(pi/3) / 2;
+
+# TODO: simplify;
 
 
 ### Power = 4
