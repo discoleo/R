@@ -154,3 +154,29 @@ dependency(x, y, xPred, yPred)
 # Note:
 # >= 0.89 (and often >= 0.90) when n <= 300;
 
+
+##########################
+##########################
+
+### Specific Constructions
+
+# Constructing examples with very low "correlation" is difficult
+# and NOT random!
+
+# Note:
+# - Case: 3 sets of points with high density inside the sets,
+#   while the sets are far apart:
+#   - the circle will likely pass through the centres of those sets,
+#     with minimal residual error; (if the centres are not collinear)
+# - Case: in order to maximize the residual error
+#   when a 4th set is added, this set should be in the centre of
+#   the previous triangle;
+#   - If it contains more points than any of the first 3 sets,
+#     then it will likely become itself a vertex in the triangle,
+#     replacing one of the first 3 sets;
+#   - Another minimising solution may pass through 2 of the sets,
+#     as well as between the 2 remaining sets (if those are sufficiently
+#     small and/or close together);
+#   - The residual error will remain relatively small:
+#     at most 25% of points behave badly (but not extremely bad);
+
