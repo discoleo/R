@@ -194,8 +194,9 @@ integrate(\(x) sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) + sqrt(3)/9 *
 sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) + sqrt(3)/9 * Im(
 	+ exp(pi*1i/6)*(3/2+sin(2*pi/3)*1i)  * log(-(1 - exp(1i*pi/6)) / (1 + exp(1i*pi/6))) +
 	- exp(-pi*1i/6)*(3/2-sin(2*pi/3)*1i) * log(-(1 - exp(-1i*pi/6)) / (1 + exp(-1i*pi/6))) );
-
-# TODO: simplify;
+sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) + pi/6 + sqrt(3)/3 * Re(
+	log(-(1 - exp(1i*pi/6)) / (1 + exp(1i*pi/6))) );
+sqrt(2)/3 * log((sqrt(2)+1)/(sqrt(2)-1)) + pi/6 - 2*sqrt(3)/3 * log(2*sin(5*pi/12));
 
 
 ### I( x * sqrt(1-x) / (x^3+1) )
@@ -210,6 +211,21 @@ integrate(\(x) 4/3 / (x^2-2) - 2*sqrt(3)/9 *
 sqrt(2)/3 * log((sqrt(2)-1)/(sqrt(2)+1)) - sqrt(3)/9 *
 	Im(exp(1i*pi/6)*(3/2+sin(2*pi/3)*1i)*(exp(1i*pi/3)-1)  * log(-(1 - exp(1i*pi/6)) / (1 + exp(1i*pi/6))) +
 	- exp(-1i*pi/6)*(3/2-sin(2*pi/3)*1i)*(exp(-1i*pi/3)-1) * log(-(1 - exp(-1i*pi/6)) / (1 + exp(-1i*pi/6))) );
+sqrt(2)/3 * log((sqrt(2)-1)/(sqrt(2)+1)) + pi/3;
+
+
+### I( x^2 * sqrt(1-x) / (x^3+1) )
+integrate(\(x) x^2 * sqrt(1-x) / (x^3+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) 2*x^2*(1-x^2)^2 / ((1-x^2)^3+1), 0, 1, rel.tol=1E-13)
+integrate(\(x) -4/3 - 4/3 / (x^2-2) - 2*sqrt(3)/9 * (1-x^2) *
+	Im(exp(1i*pi/3)*(3/2+sin(2*pi/3)*1i)*(exp(1i*pi/3)-1)/(x^2 - exp(1i*pi/3)) +
+	- exp(-1i*pi/3)*(3/2-sin(2*pi/3)*1i)*(exp(-1i*pi/3)-1)/(x^2 - exp(-1i*pi/3))), 0, 1);
+integrate(\(x) -2 - 4/3 / (x^2-2) + 2*sqrt(3)/9 *
+	Im(exp(1i*pi/3)*(3/2+sin(2*pi/3)*1i)*(exp(1i*pi/3)-1)^2/(x^2 - exp(1i*pi/3)) +
+	- exp(-1i*pi/3)*(3/2-sin(2*pi/3)*1i)*(exp(-1i*pi/3)-1)^2/(x^2 - exp(-1i*pi/3))), 0, 1);
+-2 - sqrt(2)/3 * log((sqrt(2)-1)/(sqrt(2)+1)) + sqrt(3)/9 *
+	Im(exp(1i*pi/6)*(3/2+sin(2*pi/3)*1i)*(exp(1i*pi/3)-1)^2  * log(-(1 - exp(1i*pi/6)) / (1 + exp(1i*pi/6))) +
+	- exp(-1i*pi/6)*(3/2-sin(2*pi/3)*1i)*(exp(-1i*pi/3)-1)^2 * log(-(1 - exp(-1i*pi/6)) / (1 + exp(-1i*pi/6))) );
 
 
 ### I( sqrt(1-x^2) / (x^3+1) )
