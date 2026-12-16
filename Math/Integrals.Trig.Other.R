@@ -239,7 +239,7 @@ pi/(k*a)*log(a^2 + 1) +
 ###
 a = sqrt(3) + 5^(1/3)
 k = 1/2; # FIXED value!
-integrate(function(x) x*sin(k*x) / (a^2 + 1 - 2*a*cos(k*x)), 0, pi)
+integrate(\(x) x*sin(k*x) / (a^2 + 1 - 2*a*cos(k*x)), 0, pi)
 - pi*log(a)/(k^2*a) + pi*log(a^2 + 1)/(2*k*a) + log(a)*atan(a)/(k^2*a) +
 	+ 1/a/k^2*integrate(function(z) log(z) / (z^2 + 1), 1/a, Inf)$value;
 
@@ -251,4 +251,13 @@ integrate(function(x) x*sin(k*x) / (a^2 + 1 - 2*a*cos(k*x)), 0, pi)
 # Upper = Inf: numerical instability;
 pracma::integral(\(x) sin(x) * sin(1/x), 0, 320000)
 pi/2 * Rmpfr::jn(1,2)
+
+
+#####################
+
+### Other
+
+### I( Si(x) )
+integrate(\(x) pracma::Si(x), 0, 1)
+pracma::Si(1) - pi/2 * besselJ(1/2, 1/2)^2;
 
