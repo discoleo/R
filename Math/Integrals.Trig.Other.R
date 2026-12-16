@@ -284,7 +284,16 @@ integrate(\(x) sin(x)^2 / x, 0, 1)
 (log(2) + Euler - pracma::Ci(2)) / 2;
 
 
+### I( sin(x) * pracma::Ci(x) )
+integrate(\(x) sin(x) * pracma::Ci(x), 0, 1)
+(pracma::Ci(2) + Euler - log(2)) / 2 - cos(1)* pracma::Ci(1);
+
 ### I( Si(x)^2 )
 integrate(\(x) pracma::Si(x)^2, 0, 1)
 pracma::Si(1)^2 - pracma::Si(2) - 2*pracma::Si(0) + 2*cos(1)*pracma::Si(1);
+
+
+### I( Si(x) * Ci(x) )
+integrate(\(x) pracma::Si(x) * pracma::Ci(x), 0, 1)
+pracma::Si(1) * pracma::Ci(1) + cos(1)* pracma::Ci(1) - sin(1)*pracma::Si(1) - pracma::Ci(2) + log(2);
 
