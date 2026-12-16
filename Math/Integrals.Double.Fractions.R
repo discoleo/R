@@ -146,6 +146,21 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 	y / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
 (digamma(3/8) - digamma(7/8) + pi) / 8;
 
+### I( y^2 / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	y^2 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(pracma::psi(1, 3/8) - pracma::psi(1, 7/8)) / 64;
+
+### I( y^3 / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	y^3 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(7/8) - digamma(3/8)) / 8 - log(2)/4;
+
+### I( x*y^2 / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x*y^2 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(3/8) - digamma(7/8) + pi) / 8;
+
 
 ### Gen: I( 1 / (x^n + y^n) )
 n = 5;
@@ -248,7 +263,7 @@ beta(1/5, 2/5) * beta(2/5, 3/5) / 25;
 
 ################
 
-### on [0, 1]
+### on [0, 1]^2
 
 ### I( 1 / (1 + x^3 + y^3) )
 integrate(\(x) sapply(x, \(y) integrate(\(x)
@@ -289,7 +304,7 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 ###################
 ###################
 
-### on [0, Inf]
+### Exp on [0, Inf]
 
 ### I( (1 - exp(-x^n-y^n)) / (x^n + y^n) )
 n = 3.75; # n = 3.92; # n = 4.75;
