@@ -62,6 +62,8 @@ pi / sin(pi*p) - (digamma(1-p/2) - digamma((-p+1)/2)) / 2 +
 # TODO: (p * ... + q * ...) / (p+q);
 
 
+### Simpler Cases:
+
 ### I( x^p / (x^n + y^n) )
 n = 5; p = 0.235;
 integrate(\(x) sapply(x, \(y) integrate(\(x)
@@ -111,6 +113,48 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 (digamma(1-1/n) - digamma(1/2-1/n)) / (n*(n-4));
 
 
+#######################
+
+### on [0, 1] x [1, Inf]
+
+### Pow = 3
+
+### I( 1 / (x^3 + y^3) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	1 / (x^3 + y^3), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+log(2) * 2/3;
+
+### I( x / (x^3 + y^3) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x / (x^3 + y^3), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(pracma::psi(1, 1/6) - pracma::psi(1, 2/3)) / 36;
+
+### Pow = 4
+
+### I( 1 / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	1 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+log(1 + sqrt(2)) * sqrt(2) / 4;
+
+### I( x / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(5/8) - digamma(1/8) - pi) / 8;
+
+### I( y / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	y / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(3/8) - digamma(7/8) + pi) / 8;
+
+
+### Gen: I( 1 / (x^n + y^n) )
+n = 5;
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	1 / (x^n + y^n), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+# TODO
+
+
+#######################
 #######################
 
 ### Simple: on [0, Inf]
