@@ -226,6 +226,7 @@ integrate(\(x) -2 - 4/3 / (x^2-2) + 2*sqrt(3)/9 *
 -2 - sqrt(2)/3 * log((sqrt(2)-1)/(sqrt(2)+1)) + sqrt(3)/9 *
 	Im(exp(1i*pi/6)*(3/2+sin(2*pi/3)*1i)*(exp(1i*pi/3)-1)^2  * log(-(1 - exp(1i*pi/6)) / (1 + exp(1i*pi/6))) +
 	- exp(-1i*pi/6)*(3/2-sin(2*pi/3)*1i)*(exp(-1i*pi/3)-1)^2 * log(-(1 - exp(-1i*pi/6)) / (1 + exp(-1i*pi/6))) );
+pi/6 - 2 - sqrt(2)/3 * log((sqrt(2)-1)/(sqrt(2)+1)) + 2*sqrt(3)/3 * log(2*sin(5*pi/12));
 
 
 ### I( sqrt(1-x^2) / (x^3+1) )
@@ -295,4 +296,32 @@ integrate(\(x) 1/2 * Im((1+1i)*(1-sqrt(2)-1i)/(1-x^2-exp(pi*1i/4)) +
 Im((1+1i)/2 *
 	((1-sqrt(2)-1i)/sqrt(1-exp(pi*1i/4)) * log((sqrt(1-exp(pi*1i/4)) + 1) / sqrt(1-exp(pi*1i/4) - 1)) +
 	+ (1+sqrt(2)-1i)/sqrt(1+exp(pi*1i/4)) * log((sqrt(1+exp(pi*1i/4)) + 1) / sqrt(1+exp(pi*1i/4) - 1))));
+
+
+#######################
+#######################
+
+### SQRT: Higher Powers
+
+
+### I( 1/x * sqrt(1-x^4) / (x^4+1) )
+integrate(\(x) 1/x - 1/x * sqrt(1-x^3) / (x^3+1), 0, 1, rel.tol=1E-13)
+(sqrt(2) * log(1+sqrt(2)) - log(2)) * 2/3;
+
+
+### Pow = 4
+
+### I( sqrt(1-x^4) / (x^4+1) )
+integrate(\(x) sqrt(1-x^4) / (x^4+1), 0, 1, rel.tol=1E-13)
+pi/4;
+
+
+### I( x^2 * sqrt(1-x^4) / (x^4+1) )
+integrate(\(x) x^2 * sqrt(1-x^4) / (x^4+1), 0, 1, rel.tol=1E-13)
+pi/4 - gamma(3/4)^2 / gamma(1/2) * sqrt(2)/2;
+
+
+### I( 1/x * sqrt(1-x^4) / (x^4+1) )
+integrate(\(x) 1/x - 1/x * sqrt(1-x^4) / (x^4+1), 0, 1, rel.tol=1E-13)
+sqrt(2)/2 * log(1+sqrt(2)) - log(2)/2;
 
