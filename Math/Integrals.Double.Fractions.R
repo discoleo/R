@@ -161,6 +161,12 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 	x*y^2 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
 (digamma(3/8) - digamma(7/8) + pi) / 8;
 
+### I( x^2*y^2 / (x^4 + y^4) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x^2*y^2 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+log(1 + sqrt(2)) * sqrt(2) / 4;
+(digamma(3/8) - digamma(1/8) - pi) / 8;
+
 
 ### Gen: I( 1 / (x^n + y^n) )
 n = 5;
