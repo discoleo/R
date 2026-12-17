@@ -169,11 +169,16 @@ log(1 + sqrt(2)) * sqrt(2) / 4;
 
 
 ### Gen: I( 1 / (x^n + y^n) )
-n = 5;
+n = 5; # n = pi^2;
 integrate(\(x) sapply(x, \(y) integrate(\(x)
 	1 / (x^n + y^n), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
-# TODO
+(digamma(1/2-1/(2*n)) - digamma(1-1/(2*n)) - digamma(1/(2*n)) + digamma((n+1)/(2*n))) / (2*n*(n-2));
 
+ 
+### I( 1 / (x^5 + y^5) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	1 / (x^5 + y^5), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(4/10) - digamma(9/10) - digamma(1/10) + digamma(6/10)) / 30;
 
 ### I( x / (x^5 + y^5) )
 integrate(\(x) sapply(x, \(y) integrate(\(x)
