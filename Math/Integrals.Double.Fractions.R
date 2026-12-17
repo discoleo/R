@@ -175,6 +175,17 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 # TODO
 
 
+### I( x / (x^5 + y^5) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x / (x^5 + y^5), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(2*digamma(3/5) - digamma(1/5) - digamma(4/5)) / 10;
+
+### I( y / (x^5 + y^5) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	y / (x^5 + y^5), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(2*digamma(2/5) - digamma(1/5) - digamma(4/5)) / 10;
+
+
 #######################
 #######################
 
