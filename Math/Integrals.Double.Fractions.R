@@ -117,6 +117,14 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 
 ### on [0, 1] x [1, Inf]
 
+### Gen: I( x^p * y^q / (x^n + y^n) )
+n = 7; p = 2; q = 1/2;
+# n = sqrt(11); p = sqrt(3); q = 1/3;
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x^p * y^q / (x^n + y^n), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(1/2-(p+1)/(2*n)) - digamma(1-(p+1)/(2*n)) - digamma((q+1)/(2*n)) + digamma((n+q+1)/(2*n))) / (2*n*(n-p-q-2));
+
+
 ### Gen: I( x^p / (x^n + y^n) )
 n = 7; p = 2;
 # n = sqrt(11); p = sqrt(3); # n = 11/3; p = sqrt(2);
