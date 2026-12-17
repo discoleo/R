@@ -271,22 +271,34 @@ integrate(\(x) pracma::Si(x) / x, 0, 1)
 # TODO
 
 
-### I( sin(x) * pracma::Si(x) )
+### I( sin(x) * Si(x) )
 integrate(\(x) sin(x) * pracma::Si(x), 0, 1)
 pracma::Si(2)/2 + pracma::Si(0) - cos(1)*pracma::Si(1);
 
-### I( cos(x) * pracma::Si(x) )
+### I( cos(x) * Si(x) )
 integrate(\(x) cos(x) * pracma::Si(x), 0, 1)
 sin(1)*pracma::Si(1) - (log(2) + Euler - pracma::Ci(2)) / 2;
+
+### I( log(x) * Si(x) )
+integrate(\(x) log(x) * pracma::Si(x), 0, 1, rel.tol=1E-13)
+- (pracma::Si(1) + pracma::Ci(1) - 2*sin(1/2)^2 - Euler);
+
+
+### Helper:
 
 ### I( sin(x)^2 / x )
 integrate(\(x) sin(x)^2 / x, 0, 1)
 (log(2) + Euler - pracma::Ci(2)) / 2;
 
+### I( sin(x) * log(x) )
+integrate(\(x) sin(x) * log(x), 0, 1, rel.tol=1E-13)
+pracma::Ci(1) - Euler;
+
 
 ### I( sin(x) * pracma::Ci(x) )
 integrate(\(x) sin(x) * pracma::Ci(x), 0, 1)
 (pracma::Ci(2) + Euler - log(2)) / 2 - cos(1)* pracma::Ci(1);
+
 
 ### I( Si(x)^2 )
 integrate(\(x) pracma::Si(x)^2, 0, 1)
