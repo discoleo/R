@@ -117,6 +117,12 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 
 ### on [0, 1] x [1, Inf]
 
+### Gen: I( x^p / (x^n + y^n) )
+n = 7; p = 2;
+# n = sqrt(11); p = sqrt(3); # n = 11/3; p = sqrt(2);
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x^p / (x^n + y^n), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(1/2-(p+1)/(2*n)) - digamma(1-(p+1)/(2*n)) - digamma(1/(2*n)) + digamma((n+1)/(2*n))) / (2*n*(n-p-2));
 
 ### Gen: I( 1 / (x^n + y^n) )
 n = 5; # n = pi^2;
@@ -190,6 +196,11 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 integrate(\(x) sapply(x, \(y) integrate(\(x)
 	y / (x^5 + y^5), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
 (2*digamma(2/5) - digamma(1/5) - digamma(4/5)) / 10;
+
+### I( x^2 / (x^5 + y^5) )
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	x^2 / (x^5 + y^5), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(2/10) - digamma(7/10) - digamma(1/10) + digamma(6/10)) / 10;
 
 
 #######################
