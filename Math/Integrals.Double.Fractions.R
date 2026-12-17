@@ -6,14 +6,14 @@
 ## Integrals: Double Integrals
 ## Type: Fractions
 ##
-## v.0.1d
+## v.0.2a
 
 ### Double Integrals
 ### Type: Fractions
 
 ### Examples:
-# I( x^p * y^q / (x^n + y^n) ) on [1, Inf]
-# I( x^p * y^q / (1 + x^n + y^n)^k ) on [0, Inf]
+# I( x^p * y^q / (x^n + y^n) ) on [1, Inf]^2
+# I( x^p * y^q / (1 + x^n + y^n)^k ) on [0, Inf]^2
 
 
 ####################
@@ -113,9 +113,17 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 (digamma(1-1/n) - digamma(1/2-1/n)) / (n*(n-4));
 
 
-#######################
+########################
 
 ### on [0, 1] x [1, Inf]
+
+
+### Gen: I( 1 / (x^n + y^n) )
+n = 5; # n = pi^2;
+integrate(\(x) sapply(x, \(y) integrate(\(x)
+	1 / (x^n + y^n), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
+(digamma(1/2-1/(2*n)) - digamma(1-1/(2*n)) - digamma(1/(2*n)) + digamma((n+1)/(2*n))) / (2*n*(n-2));
+
 
 ### Pow = 3
 
@@ -166,13 +174,6 @@ integrate(\(x) sapply(x, \(y) integrate(\(x)
 	x^2*y^2 / (x^4 + y^4), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
 log(1 + sqrt(2)) * sqrt(2) / 4;
 (digamma(3/8) - digamma(1/8) - pi) / 8;
-
-
-### Gen: I( 1 / (x^n + y^n) )
-n = 5; # n = pi^2;
-integrate(\(x) sapply(x, \(y) integrate(\(x)
-	1 / (x^n + y^n), 1, Inf, rel.tol=1E-13)$value), 0, 1, rel.tol=1E-13)
-(digamma(1/2-1/(2*n)) - digamma(1-1/(2*n)) - digamma(1/(2*n)) + digamma((n+1)/(2*n))) / (2*n*(n-2));
 
  
 ### I( 1 / (x^5 + y^5) )
