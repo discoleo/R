@@ -466,7 +466,7 @@ x = 2^(1/7); cs = cos(c(2,4,6)*pi/7); sn = sin(c(2,4,6)*pi/7);
 n = 8
 integrate(\(x) 1 / (x^n + 1)^(1/n), 0, 1)
 - (digamma(1/n) + Euler)/n +
-	+ integrate(\(x) x^(n-2) * (x - 1) / (x^n - 1), 1, 2^(1/n))$value
+	+ integrate(\(x) x^(n-2) * (x - 1) / (x^n - 1), 1, 2^(1/n))$value;
 
 ### I( 1 / (x^9 + 1)^(1/9) )
 n = 9
@@ -551,6 +551,9 @@ integrate(\(x) (1-x^5)^(2/5) / (1-x^5) / x^2, 1/2^(1/5), 1)
 # x = 1/(z^5/(z^5-1) - 1)^(1/5) = (z^5-1)^(1/5);
 # z = (x^5+1)^(1/5);
 integrate(\(x) x^3 / (x^5-1)^(3/5), 1, 2^(1/5))
+# Alt:
+integrate(\(x) x / (1-x^5)^(6/5), 0, 1/2^(1/5))
+integrate(\(x) - x / (1-x^5)^(1/5), 0, 1/2^(1/5))$value + 1/2^(1/5);
 
 
 ### Derivation: on Arbitrary Interval;
@@ -1030,12 +1033,12 @@ sqrt(2)/8 * beta(5/8, 1/4)
 
 ### I( x^4 / (x^8 + 1)^(3/4) )
 integrate(\(x) x^4 / (x^8 + 1)^(3/4), 0, 1)
-sqrt(2)/16i * beta(5/8, 1/4) * sinh(1i*pi/8)
-sqrt(2)/16 * beta(5/8, 1/4) * sin(pi/8)
+sqrt(2)/16i * beta(5/8, 1/4) * sinh(1i*pi/8);
+sqrt(2)/16 * beta(5/8, 1/4) * sin(pi/8);
 
 ### I( x^2 / (x^8 + 1)^(3/4) )
 integrate(\(x) x^2 / (x^8 + 1)^(3/4), 0, 1)
-beta(3/8, 3/8) / 16
+beta(3/8, 3/8) / 16;
 
 ### I( 1 / (x^8 + 1)^(3/4) )
 integrate(\(x) 1 / (x^8 + 1)^(3/4), 0, 1)
@@ -1053,11 +1056,11 @@ integrate(\(x) x^8 / (x^8 + 1)^(3/4), 0, 1)
 
 ### I( x^6 / (x^8 + 1)^(7/4) )
 integrate(\(x) x^6 / (x^8 + 1)^(7/4), 0, 1)
-beta(7/8, 7/8) / 16
+beta(7/8, 7/8) / 16;
 
 ### I( x^6 / (x^8 + 1)^(3/4) )
 integrate(\(x) x^6 / (x^8 + 1)^(3/4), 0, 1)
-2^(-3/4) - 6*beta(7/8, 7/8) / 16
+2^(-3/4) - 6*beta(7/8, 7/8) / 16;
 
 ### I( 1 / (x^8 + 1)^(3/4) / x^2 )
 integrate(\(x) 1 / (x^8 + 1)^(3/4) / x^2 - 1/x^2 + 1, 0, 1)
@@ -1075,12 +1078,21 @@ gamma(7/8) * gamma(3/4-7/8) / gamma(3/4) / 8
 # see section above:
 integrate(\(x) 1 / (x^8 + 1)^(1/4), 0, 1)
 gamma(1/8)^2 / gamma(1/4) / 16
-beta(1/8, 1/8) / 16
+beta(1/8, 1/8) / 16;
 
 # Note: there are 2 trivial variants for even power;
 integrate(\(x) x^4 / (x^8 + 1)^(5/4), 0, 1)
-beta(5/8, 5/4 - 5/8) / 16
+beta(5/8, 5/4 - 5/8) / 16;
 
+### Case: Power = 8/3
+# Case 1: I( x^2 / (x^8 + 1)^(3/4) )
+integrate(\(x) 1/3 / (x^(8/3) + 1)^(3/4), 0, 1)
+integrate(\(x) x^2 / (x^8 + 1)^(3/4), 0, 1)
+beta(3/8, 3/8) / 16;
+
+# Case 2: I( x^(4/3) / (x^8 + 1)^(1+3/4) )
+integrate(\(x) 1/3 * x^(4/3) / (x^(8/3) + 1)^(1+3/4), 0, 1)
+integrate(\(x) x^6 / (x^8 + 1)^(7/4), 0, 1)
 
 
 ### Pow-Series: 1/8
