@@ -35,6 +35,11 @@ Euler   = 0.577215664901532860606512090;
 Catalan = 0.915965594177219015054603514;
 dzeta2  = - 0.937548254316;
 
+# Note:
+# - function polylog2 is in file:
+#   Integrals.Polylog.Helper.R;
+
+
 #####################
 #####################
 
@@ -59,7 +64,7 @@ Catalan
 
 ### I( 1 / (1 - x + x*y) )
 integrate(\(x) sapply(x, \(y) integrate(\(x) 1 / (1 - x + x*y), 0, 1)$value), 0, 1)
-pi^2 / 6
+pi^2 / 6;
 
 ### I( 1 / (1 + x + x*y) )
 integrate(\(x) sapply(x, \(y) integrate(\(x) 1 / (1 + x + x*y), 0, 1)$value), 0, 1)
@@ -68,7 +73,7 @@ pracma::polylog(1/4, 2) / 2 - log(2)^2;
 # TODO
 
 integrate(\(x) sapply(x, \(y) integrate(\(x) 1 / (1 + x - x*y), 0, 1)$value), 0, 1)
-pi^2/12
+pi^2 / 12;
 
 
 ### on [0, 1] x [0, 1/2]
@@ -79,6 +84,12 @@ pi^2 / 12 + log(2)^2/2;
 ### I( x*y / ((x*y + 1)^2 + 1) )
 integrate(\(x) sapply(x, \(y) integrate(\(x) x*y / ((x*y + 1)^2 + 1), 0, 1)$value), 0, 1)
 integrate(\(x) - log(x) * x / (x^2 + 2*x + 2) , 0, 1);
+# Alternatve:
+integrate(\(x) (log((x+1)^2+1)/2 - log(2)/2 - atan(x+1) + pi/4) / x, 0, 1)
+integrate(\(x) 1/2 * log(x) / (x^2 + 1), 2, Inf)$value +
+	- Catalan - atan(1/2) * log(2) / 2 +
+	+ (5/12 * pi^2 + pi*log(2) - log(2)^2 - polylog2(-1/4, 2)) / 8;
+
 # TODO
 
 # Derivation:
@@ -96,6 +107,22 @@ integrate(\(x) 1/2 * (log(x^2 + 2*x + 2) - log(2)) / x, 0, 1)$value +
 integrate(\(x) - (atan(x+1) - pi/4) / x, 0, 1)$value;
 integrate(\(x) - log(x) * x / (x^2 + 2*x + 2) , 0, 1);
 
+# TODO
+
+
+### I( (x*y+1) / ((x*y+1)^2 + 1) )
+# alternative:
+integrate(\(x) sapply(x, \(y) integrate(\(x) (x*y+1) / ((x*y+1)^2+1), 0, 1)$value), 0, 1)
+integrate(\(x) atan(3*tan(x)), 0, pi/4)$value - (pi^2/6 - log(2)^2) / 8;
+(5/12 * pi^2 - log(2)^2 - polylog2(-1/4, 2)) / 8;
+# TODO: formula for Li2;
+
+
+### I( 1 / ((x*y+1)^2 + 1) )
+integrate(\(x) sapply(x, \(y) integrate(\(x) 1 / ((x*y+1)^2+1), 0, 1)$value), 0, 1)
+integrate(\(x) atan(x+1) / x - pi/4/x, 0, 1)
+integrate(\(x) -1/2 * log(x) / (x^2 + 1), 2, Inf, rel.tol=1E-13)$value +
+	- pi*log(2)/8 + Catalan + atan(1/2) * log(2) / 2;
 # TODO
 
 
