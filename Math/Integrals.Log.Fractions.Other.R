@@ -888,7 +888,11 @@ integrate(\(x) log(sqrt(x^2 + 1) + x) / (x^2 + 1), 0, 1)
 integrate(\(x) - x/cos(x), 0, pi/4)$value + pi/4 * asinh(1);
 sum(pracma::psi(1, c(1,5,3,7)/8) * c(-1,1,-1,1)) * sqrt(2) / 64 +
 	+ 2*Catalan + asinh(1) * pi/2 - log(sqrt(2) + 1) * pi/2;
+2*Catalan - sum(pracma::psi(1, c(1,5,3,7)/8) * c(1,-1,1,-1)) * sqrt(2) / 64;
 
+### I( log(sqrt(x^2 + 1) - x) / (x^2 + 1) )
+integrate(\(x) log(sqrt(x^2 + 1) - x) / (x^2 + 1), 0, 1)
+- (2*Catalan - sum(pracma::psi(1, c(1,5,3,7)/8) * c(1,-1,1,-1)) * sqrt(2) / 64);
 
 
 #######################
