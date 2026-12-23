@@ -32,8 +32,8 @@ rbind.integrate <- function(...) {
 	Reduce(rbind.data.frame, lapply(dots, f), init = data.frame());
 }
 
-###
-intInf = function(FUN,steps = 10, len.int = 1000, rel.tol = 1E-12, nsub = 255) {
+### Integral on [0, Inf]
+intInf = function(FUN, steps = 10, len.int = 1000, rel.tol = 1E-12, nsub = 513) {
 	lim = seq(0, steps) * len.int;
 	zz = lapply(seq(steps), \(id) {
 		integrate(FUN, lim[id], lim[id+1], rel.tol=rel.tol, subdivisions = nsub)
@@ -42,6 +42,7 @@ intInf = function(FUN,steps = 10, len.int = 1000, rel.tol = 1E-12, nsub = 255) {
 	return(zz);
 }
 
+### Polynomial Fractions
 int.FrU01 = function(n, p=0) {
 	(digamma(((p+1)/n + 1)/2) - digamma((p+1)/(2*n))) / (2*n);
 }
@@ -199,6 +200,27 @@ rt1 = exp(c(1i, 3i)*pi/4);
 res = pi/4 * sum(Im(rt1*exp(pi/2*rt1*1i)));
 res; sum(tmp$value) - res;
 
+### I( x * sin(pi/2*x) / (x^4 + 1) )
+tmp = intInf(\(x) x * sin(pi/2*x) / (x^4 + 1));
+rt1 = exp(c(1i, 3i)*pi/4);
+res = - pi/4 * sum(Re(rt1^2*exp(pi/2*rt1*1i)));
+res; sum(tmp$value) - res;
+
+### I( x^2 * cos(pi/2*x) / (x^4 + 1) )
+tmp = intInf(\(x) x^2 * cos(pi/2*x) / (x^4 + 1));
+rt1 = exp(c(1i, 3i)*pi/4);
+res = pi/4 * sum(Im(rt1^3*exp(pi/2*rt1*1i)));
+res; sum(tmp$value) - res;
+
+### I( x^3 * sin(pi/2*x) / (x^4 + 1) )
+# Note: numerically much harder;
+tmp = intInf(\(x) x^3 * sin(pi/2*x) / (x^4 + 1), steps = 60, len.int = 3200, nsub = 1025);
+rt1 = exp(c(1i, 3i)*pi/4);
+res = - pi/4 * sum(Re(rt1^4*exp(pi/2*rt1*1i)));
+res; sum(tmp$value) - res;
+
+
+### Generalisations
 
 ### Gen: I( cos(k*x) / (x^4 + 1) )
 k = pi/3; # k = pi/5;
