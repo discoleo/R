@@ -15,11 +15,32 @@
 
 ####################
 
-### Helper Functions
-
-
+### Helper Constants
+Euler   = 0.577215664901532860606512090;
 Catalan = 0.915965594177219015054603514;
 
+
+### Helper Functions
+
+### Rbind
+rbind.integrate <- function(...) {
+	f = function(x) {
+		x[["call"]] = NULL;
+		return(x);
+	}
+	dots = list(...);
+	Reduce(rbind.data.frame, lapply(dots, f), init = data.frame());
+}
+
+###
+intInf = function(FUN,steps = 10, len.int = 1000, rel.tol = 1E-12, nsub = 255) {
+	lim = seq(0, steps) * len.int;
+	zz = lapply(seq(steps), \(id) {
+		integrate(FUN, lim[id], lim[id+1], rel.tol=rel.tol, subdivisions = nsub)
+	})
+	zz = do.call(rbind, zz);
+	return(zz);
+}
 
 int.FrU01 = function(n, p=0) {
 	(digamma(((p+1)/n + 1)/2) - digamma((p+1)/(2*n))) / (2*n);
@@ -63,7 +84,7 @@ integrate(\(x) exp(-x) / (x^2 + 1), 0, Inf)
 
 ###
 integrate(\(x) sin(x)^2 / (x^2*(x^2+1)), 0, Inf)
-pi/4*(1 + exp(-2))
+pi/4*(1 + exp(-2));
 
 
 ### Helper:
@@ -79,11 +100,13 @@ pracma::integral(\(x) x * sin(k*x) / (x^2 + 1), 0, 200000)
 pi/2 * exp(-k)
 
 
-### Gen 1:
+### Gen 1: I( cos(k*x) / (x^2 + b^2) )
 k = sqrt(3)
 b = sqrt(5)
-integrate(function(x) cos(k*x) / (x^2 + b^2), 0, Inf, subdivisions=4096*2, rel.tol=1E-6)
-pi/2 * exp(-k*b)/b
+integrate(\(x) cos(k*x) / (x^2 + b^2), 0, Inf, subdivisions=4096*2, rel.tol=1E-6)
+pi/2 * exp(-k*b)/b;
+tmp = intInf(\(x) cos(k*x) / (x^2 + b^2));
+sum(tmp$value) - pi/2 * exp(-k*b)/b;
 
 
 ### TODO
@@ -128,19 +151,26 @@ pi/4*(2*k - 1 + exp(-2*k))
 ### I( sin(k*x) / (x*(x^2 + 1)) )
 # D(k) =>
 k = sqrt(3)
+integrate(\(x) sin(k*x) / (x*(x^2 + 1)), 0, Inf)
 # Upper = Inf: Numeric instability;
-pracma::integral(function(x) sin(k*x) / (x*(x^2 + 1)), 0, 100000)
+pracma::integral(\(x) sin(k*x) / (x*(x^2 + 1)), 0, 100000)
 pi/2*(1 - exp(-k))
 
 ### I( sin(tan(x)) / x )
 # takes very long: upper = Inf
+# Note: Lobachevsky's "Odd-pi" formula;
 pracma::integral(\(x) sin(tan(x)) / x, 0, 2000)
 pracma::integral(\(x) sin(x) / (x*(x^2 + 1)), 0, 10000)
 pi/2*(1 - exp(-1))
 
+### Gen:
+k = 3;
+pracma::integral(\(x) sin(k*tan(x)) / x, 0, 2000)
+pi/2*(1 - exp(-k))
+
 
 ### I( sin(k*x)^3 / (x*(x^2 + 1)) )
-pracma::integral(function(x) sin(k*x)^3 / (x*(x^2 + 1)), 0, 100000)
+pracma::integral(\(x) sin(k*x)^3 / (x*(x^2 + 1)), 0, 100000)
 pi/8*(2 - 3*exp(-k) + exp(-3*k))
 
 
@@ -159,6 +189,35 @@ pracma::integral(\(x) cos(k*x)/x^2 - 1/x^2, 0, 200000)
 - k*pi/2
 
 
+##########################
+
+### Fraction: Higher Power
+
+### I( cos(pi/2*x) / (x^4 + 1) )
+tmp = intInf(\(x) cos(pi/2*x) / (x^4 + 1));
+rt1 = exp(c(1i, 3i)*pi/4);
+res = pi/4 * sum(Im(rt1*exp(pi/2*rt1*1i)));
+res; sum(tmp$value) - res;
+
+
+### Gen: I( cos(k*x) / (x^4 + 1) )
+k = pi/3; # k = pi/5;
+# Integral fails numerically when k is NOT integer-fraction of pi;
+# k = sqrt(2);
+tmp = intInf(\(x) cos(k*x) / (x^4 + 1), len.int = 600);
+rt1 = exp(c(1i, 3i) * pi/4);
+res = pi/4 * sum(Im(rt1*exp(k*rt1*1i)));
+res; sum(tmp$value) - res;
+
+#
+k = sqrt(2);
+tmp = intInf(\(x) cos(k*x) / (x^4 + 1), len.int = 200);
+rt1 = exp(c(1i, 3i) * pi/4);
+res = pi/4 * sum(Im(rt1*exp(k*rt1*1i)));
+res; sum(tmp$value) - res;
+
+
+########################
 ########################
 
 ### Numerical Stability:
