@@ -239,6 +239,21 @@ res = pi/4 * sum(Im(rt1*exp(k*rt1*1i)));
 res; sum(tmp$value) - res;
 
 
+### Gen: I( cos(k*x)^2 / (x^4 + 1) )
+k = pi/3; # k = pi/5;
+tmp = intInf(\(x) cos(k*x)^2 / (x^4 + 1), len.int = 600);
+rt1 = exp(c(1i, 3i) * pi/4);
+res = pi/8 * (1/sin(pi/4) + sum(Im(rt1*exp(2*k*rt1*1i))));
+res; sum(tmp$value) - res;
+
+### Gen: I( sin(k*x)^2 / (x^4 + 1) )
+k = pi/3; # k = pi/5;
+tmp = intInf(\(x) sin(k*x)^2 / (x^4 + 1), len.int = 600);
+rt1 = exp(c(1i, 3i) * pi/4);
+res = pi/8 * (1/sin(pi/4) - sum(Im(rt1*exp(2*k*rt1*1i))));
+res; sum(tmp$value) - res;
+
+
 ########################
 ########################
 
