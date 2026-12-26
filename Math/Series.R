@@ -56,18 +56,36 @@ beta(3/4, 1/2) * beta(3/4, 3/4) / 4;
 
 
 
+### Mixed w. Diff
+
+### Gen:
+a = exp(-1); b = 1/pi;
+a0 = a; b0 = b;
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+(a0+b0) / 2;
+
 ###
 a = 1; b = sqrt(2);
-for(i in 1:10) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
-tan(3*pi/8) / 2;
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+(1 + sqrt(2)) / 2;
 
 ###
 a = sqrt(2); b = 2;
-for(i in 1:10) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
 1/sqrt(2) + 1;
 
 ###
+a = 1/sqrt(2); b = sqrt(2);
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+3*sqrt(2)/4;
+
+###
 a = sqrt(3); b = 3;
-for(i in 1:10) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
-beta(1/12, 1/3) / beta(1/6, 1/6) * 2^(1/3) * 3/2;
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+sqrt(6) * sin(5*pi/12);
+
+###
+a = 1; b = exp(pi*1i/4);
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+sqrt(2)/4 + 1/2 + 1i * sqrt(2)/4;
 
