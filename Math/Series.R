@@ -64,7 +64,12 @@ beta(3/4, 3/4)^2 / 4;
 ###
 a = sqrt(2)-1; b = sqrt(2)+1;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
-beta(2/8, 7/8)^2/ 16;
+beta(7/8, 1/4)^2 / 16;
+
+###
+a = sqrt(2)-1; b = 1/2;
+for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(5/8, 1/2)^2 / 16;
 
 
 ### Mixed w. Diff
