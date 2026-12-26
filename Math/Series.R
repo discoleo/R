@@ -30,6 +30,16 @@ beta(3/4, 3/4)^2 / 2;
 
 ###
 a = 1; b = sqrt(2);
-for(i in 1:10) { tmp = (a+b - sqrt(a*b)) / 1; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+for(i in 1:10) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
 tan(3*pi/8) / 2;
+
+###
+a = sqrt(2); b = 2;
+for(i in 1:10) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+1/sqrt(2) + 1;
+
+###
+a = sqrt(3); b = 3;
+for(i in 1:10) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(1/12, 1/3) / beta(1/6, 1/6) * 2^(1/3) * 3/2;
 
