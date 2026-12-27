@@ -68,6 +68,16 @@ a = 1; b = 1i;
 for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(1/4, 1/2) / (2*pi) * (1+1i);
 
+###
+a = -1+0i; b = sqrt(2)/2;
+for(i in 1:7) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(1/4, 1/2) / (2*pi) * (1+2i);
+
+###
+a = -1+0i; b = sqrt(2) - 1;
+for(i in 1:7) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(3/8, 1/2) / (2*pi) * (1 + 1i*sqrt(2));
+
 
 ### Harmonic/Arithmetic Mean:
 
