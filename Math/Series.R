@@ -40,6 +40,16 @@ a = 1; b = 1i;
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 4 * (1+1i);
 
+###
+a = -1+0i; b = sqrt(2);
+for(i in 1:7) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) / 10 * (1+2i);
+
+###
+a = -1+0i; b = sqrt(2)-1;
+for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(5/8, 1/2) * (3 + 1i*sqrt(2)) / 44;
+
 
 ### Harmonic/Geometric Mean:
 
