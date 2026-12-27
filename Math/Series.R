@@ -49,6 +49,21 @@ for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(1/4, 1/4) / (2*pi);
 
 ###
+a = 1; b = sqrt(2) - 1;
+for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(3/8, 1/2) / (2*pi);
+
+### [scaling of previous]
+a = 1; b = sqrt(2) + 1;
+for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(3/8, 1/2) * (sqrt(2) + 1) / (2*pi);
+
+###
+a = sqrt(2) - 1; b = sqrt(2) + 1;
+for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(1/4, 1/2) / (2*pi);
+
+###
 a = 1; b = 1i;
 for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(1/4, 1/2) / (2*pi) * (1+1i);
