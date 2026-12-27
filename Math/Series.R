@@ -16,9 +16,19 @@ for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 2;
 
 ###
+a = 1; b = sqrt(2)/2;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 3/4) / 2;
+
+###
 a = 1; b = sqrt(2) - 1;
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(5/8, 1/2) / 4;
+
+###
+a = 1; b = sqrt(2) + 1;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(5/8, 1/2) * (sqrt(2) + 1) / 4;
 
 ###
 a = sqrt(2) + 1; b = sqrt(2) - 1;
