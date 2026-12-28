@@ -4,6 +4,9 @@
 
 # - Some series;
 
+# Note:
+# - Fast convergence resulting from both series converging to the common limit;
+
 ###################
 
 # Note:
@@ -53,8 +56,10 @@ beta(5/8, 1/2) * (3 + 1i*sqrt(2)) / 44;
 ###
 a = -1+0i; b = sqrt(2)/2;
 for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
-beta(3/4,3/4) / 26 * (3 + 2i);
+beta(3/4, 3/4) / 26 * (3 + 2i);
 
+
+######################
 
 ### Harmonic/Geometric Mean:
 
@@ -94,7 +99,16 @@ for(i in 1:7) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(3/8, 1/2) / (2*pi) * (1 + 1i*sqrt(2));
 
 
+#######################
+
 ### Harmonic/Arithmetic Mean:
+
+### Gen:
+a0 = exp(-1); b0 = exp(1);
+# Note: a0 can be seen as a scaling;
+a = a0; b = b0;
+for(i in 1:6) { tmp = 2 / (1/a+1/b); b = (a+b)/2; a = tmp; print(a, 14); }
+sqrt(a0*b0);
 
 ### Gen:
 b0 = exp(1);
@@ -108,7 +122,10 @@ for(i in 1:6) { tmp = 2 / (1/a+1/b); b = (a+b)/2; a = tmp; print(a, 14); }
 2^(1/4);
 
 
-### Mixed:
+#############
+### Mixed ###
+
+###
 a = 1; b = 2;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 3/4)^2 / 2;
@@ -166,4 +183,29 @@ sqrt(6) * sin(5*pi/12);
 a = 1; b = exp(pi*1i/4);
 for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a*b)^(1/2); a = tmp; print(a, 14); }
 sqrt(2)/4 + 1/2 + 1i * sqrt(2)/4;
+
+
+#################
+
+### Ideas:
+
+###
+a = 1; b = 2;
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
+# TODO
+
+###
+a = 1; b = 1/2;
+for(i in 1:9) { tmp = (a+b - sqrt(a*b)); b = 2/(1/a+1/b); a = tmp; print(a, 14); }
+# TODO
+
+###
+a = 1; b = 2;
+for(i in 1:9) { tmp = (a+b - 2/(1/a+1/b)); b = sqrt(a*b); a = tmp; print(a, 14); }
+# TODO
+
+###
+a = 1; b = 2;
+for(i in 1:6) { tmp = (2*a+b)/3; b = (a*a*b)^(1/3); a = tmp; print(a, 14); }
+# TODO
 
