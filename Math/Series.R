@@ -199,13 +199,39 @@ a = 1; b = 1/2;
 for(i in 1:9) { tmp = (a+b - sqrt(a*b)); b = 2/(1/a+1/b); a = tmp; print(a, 14); }
 # TODO
 
+
 ###
-a = 1; b = 2;
+a = 1i; b = 1;
+for(i in 1:6) { tmp = (a+b - 2/(1/a+1/b)); b = sqrt(a*b); a = tmp; print(a, 14); }
+sqrt(2)/2 * (1+1i);
+
+###
+a = 1i; b = sqrt(2);
 for(i in 1:9) { tmp = (a+b - 2/(1/a+1/b)); b = sqrt(a*b); a = tmp; print(a, 14); }
 # TODO
 
 ###
-a = 1; b = 2;
-for(i in 1:6) { tmp = (2*a+b)/3; b = (a*a*b)^(1/3); a = tmp; print(a, 14); }
+a = 1; b = 1/sqrt(2);
+for(i in 1:9) { tmp = (a*sqrt(a)+b*sqrt(b)) / (2*(a*b)^(1/4)); b = sqrt(a*b); a = tmp; print(a, 14); }
+# TODO
+
+###
+a = 1; b = 1/sqrt(2);
+# a = 1; b = 1/2;
+for(i in 1:12) { tmp = (a^3/b^2 + b^3/a^2) / 2; b = (a^2/b + b^2/a) / 2; a = tmp; print(a, 14); }
+# TODO
+
+
+### Asymmetric
+
+###
+a = 1; b = -1+0i;
+for(i in 1:7) { tmp = (2*a+b)/3; b = (a*a*b)^(1/3); a = tmp; print(a, 14); }
+# TODO
+
+### Anti-Symmetric
+# - Converges very slow;
+a = 1; b = -1+0i;
+for(i in 1:33) { tmp = (2*a+b)/3; b = (a*b*b)^(1/3); a = tmp; print(a, 14); }
 # TODO
 
