@@ -59,6 +59,39 @@ for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 3/4) / 26 * (3 + 2i);
 
 
+### [Iteration 2 w. scaling]
+a = 2^(-1/4); b = (2 + sqrt(2))/4;
+for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) / 2^(3/2);
+#
+a = 2^(1/4) * (sqrt(2) - 1); b = 1/2;
+for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) * (sqrt(2) - 1) / 2;
+#
+a = (sqrt(2) - 1); b = 1/2^(5/4);
+for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) * (sqrt(2) - 1) / 2^(5/4);
+
+
+### Other Values:
+# - but NO formula;
+a = 1; b = 0.928565075623007; # beta(3/8, 1/2) / 4;
+a = 1; b = 3.165303930391636; # beta(3/8, 1/2) / 2;
+
+f = \(x, a=1) { b = x; for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; }; return(a); }
+curve(f(x), xlim = c(0.1, 4))
+abline(h = beta(3/8, 1/2) / 2, col = "red")
+abline(h = beta(3/8, 1/2) / 4, col = "red")
+
+if(FALSE) {
+a = mpfr(1, 160);
+b = mpfr("0.928565075623007", 160);
+val3 = mpfr(3, 160)
+
+for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a - beta(val3/8, 1/2) / 4; # Order: E-17;
+}
+
 ######################
 
 ### Harmonic/Geometric Mean:
@@ -191,6 +224,7 @@ sqrt(2)/4 + 1/2 + 1i * sqrt(2)/4;
 
 ###
 a = 1; b = 2;
+# a = 1; b = sqrt(2);
 for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
 # TODO
 
