@@ -39,6 +39,23 @@ for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 2;
 
 ###
+a = sqrt(2)-1; b = 2 - sqrt(2);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) * (sqrt(2) - 1) / 2;
+
+###
+a = sqrt(sqrt(2)-1); b = 2 - sqrt(2);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/8, 5/8) / beta(1/8, 1/2) * 2^(3/4);
+beta(7/8, 1/4) * (2-sqrt(2)) / 4;
+
+###
+a = sqrt(sqrt(2)+1); b = sqrt(2);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/8, 5/8) / beta(1/8, 1/2) * (sqrt(2)+1) * 2^(3/4);
+beta(7/8, 1/4) * sqrt(2) / 4;
+
+###
 a = 1i; b = 1;
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 4 * (1+1i);
@@ -71,6 +88,11 @@ beta(3/4, 1/2) * (sqrt(2) - 1) / 2;
 a = (sqrt(2) - 1); b = 1/2^(5/4);
 for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) * (sqrt(2) - 1) / 2^(5/4);
+
+#
+a = 1 + sqrt(2) + 2^(5/4); b = 1 + sqrt(2) - 2^(5/4);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) / 2;
 
 
 ### Other Values:
@@ -108,6 +130,10 @@ beta(3/8, 1/2) / (2*pi);
 
 ### [scaling of previous]
 a = 1; b = sqrt(2) + 1;
+for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(3/8, 1/2) * (sqrt(2) + 1) / (2*pi);
+#
+a = sqrt(2); b = sqrt(sqrt(2) + 1);
 for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(3/8, 1/2) * (sqrt(2) + 1) / (2*pi);
 
@@ -183,6 +209,15 @@ a = sqrt(2)-1; b = 1/2;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(5/8, 1/2)^2 / 16;
 
+###
+a = (sqrt(2)+1)^2 / 4; b = sqrt(2);
+for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 3/4)^2 / 2;
+#
+a = (sqrt(2)+1) / 4; b = 2-sqrt(2);
+for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 3/4)^2 * (sqrt(2)-1) / 2;
+
 
 ### Mixed w. Diff
 
@@ -227,6 +262,12 @@ a = 1; b = 2;
 # a = 1; b = sqrt(2);
 for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
 # TODO
+
+###
+a = 1+1i; b = sqrt(2) * 1i;
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
+# TODO: * ((sqrt(2) - 1) + 1i);
+
 
 ###
 a = 1; b = 1/2;
