@@ -124,6 +124,27 @@ for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(7/8, 1/4) * sqrt(2) / 4 * (sqrt(2) + 1i*sqrt(sqrt(2)-1));
 
 
+### Relations:
+
+###
+a = 1; b = 1/2;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+# Scaling of Iter 1:
+a0 = a; a = 1; b = 2/3 * sqrt(2);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+3/4 * a - a0;
+a = 1; b = 3/4 * sqrt(2); # Scaling of Iter 1;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a0 * sqrt(2) - a;
+
+###
+a = 1; b = 1/3;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a0 = a; a = 1; b = sqrt(3)/2; # Simple scaling of Iter 1;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+2/3 * a;
+
+
 ### Other Values:
 # - but NO formula;
 a = 1; b = 0.928565075623007; # beta(3/8, 1/2) / 4;
@@ -217,13 +238,11 @@ for(i in 1:6) { tmp = 2 / (1/a+1/b); b = (a+b)/2; a = tmp; print(a, 14); }
 a = 1; b = 2;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 3/4)^2 / 2;
-
-###
-a = 1/sqrt(2); b = sqrt(2); # scaling by 1/sqrt(2);
+# Scaling: by 1/sqrt(2);
+a = 1/sqrt(2); b = sqrt(2);
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) * beta(3/4, 3/4) / 4;
-
-###
+#
 a = 1; b = 1/2;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 3/4)^2 / 4;
@@ -246,6 +265,15 @@ beta(3/4, 3/4)^2 / 2;
 a = (sqrt(2)+1) / 4; b = 2-sqrt(2);
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 3/4)^2 * (sqrt(2)-1) / 2;
+
+
+### Gen: Relations
+a = 1/pi; b = exp(-1/2); # a = 2/pi; b = sqrt(3);
+a0 = a; b0 = b;
+for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+v0 = a; a = sqrt(a0); b = sqrt(b0);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a - sqrt(v0);
 
 
 ### Mixed w. Diff
@@ -287,6 +315,14 @@ sqrt(2)/4 + 1/2 + 1i * sqrt(2)/4;
 ### Ideas:
 
 ###
+a = 1; b = 3/4 * sqrt(2);
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
+a0 = a; a = 1; b = 2/3 * sqrt(2);
+for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
+a * 3*sqrt(2)/4 - a0;
+
+
+###
 a = 1; b = 2;
 # a = 1; b = sqrt(2);
 for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
@@ -298,7 +334,7 @@ for(i in 1:6) { tmp = (a+b - sqrt(a*b)); b = (a+b)/2; a = tmp; print(a, 14); }
 # TODO: * ((sqrt(2) - 1) + 1i);
 
 
-###
+### A-G, H:
 a = 1; b = 1/2;
 for(i in 1:9) { tmp = (a+b - sqrt(a*b)); b = 2/(1/a+1/b); a = tmp; print(a, 14); }
 # TODO
@@ -338,4 +374,10 @@ for(i in 1:7) { tmp = (2*a+b)/3; b = (a*a*b)^(1/3); a = tmp; print(a, 14); }
 a = 1; b = -1+0i;
 for(i in 1:33) { tmp = (2*a+b)/3; b = (a*b*b)^(1/3); a = tmp; print(a, 14); }
 # TODO
+
+### A-G: Asym
+# Note: converges very slowly;
+a = 1; b = sqrt(2);
+# a = 1; b = sqrt(2)/2;
+for(i in 1:43) { gm = sqrt(a*b); tmp = (2*a+b - gm) / 2; b = (a+2*b-gm)/2; a = tmp; print(a, 14); }
 
