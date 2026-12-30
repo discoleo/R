@@ -17,6 +17,15 @@
 a = 1; b = sqrt(2);
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 2;
+# [Rescaled Base-Iteration]
+a = (sqrt(2)+1); b = 2^(5/4);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2);
+#
+a = (sqrt(2)+1)^2; b = 2*sqrt(3*sqrt(2)+4);
+a = (sqrt(2)+1)^2; b = 2*(sqrt(2)+1)*2^(1/4);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) * (sqrt(2) + 1);
 
 ###
 a = 1; b = sqrt(2)/2;
@@ -37,6 +46,15 @@ beta(5/8, 1/2) * (sqrt(2) + 1) / 4;
 a = sqrt(2) + 1; b = sqrt(2) - 1;
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 2;
+#
+a = 1; b = (sqrt(2) + 1)^2;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) * (sqrt(2) + 1) / 2;
+#
+a = (sqrt(2) + 1)^2 - 2*sqrt(4+3*sqrt(2));
+b = (sqrt(2) + 1)^2 + 2*sqrt(4+3*sqrt(2));
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 1/2) * (sqrt(2) + 1) / 2;
 
 ###
 a = sqrt(2)-1; b = 2 - sqrt(2);
@@ -55,7 +73,8 @@ for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/8, 5/8) / beta(1/8, 1/2) * (sqrt(2)+1) * 2^(3/4);
 beta(7/8, 1/4) * sqrt(2) / 4;
 
-###
+
+### Complex:
 a = 1i; b = 1;
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 4 * (1+1i);
@@ -69,6 +88,11 @@ beta(3/4, 1/2) / 10 * (1+2i);
 a = -1+0i; b = sqrt(2)-1;
 for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(5/8, 1/2) * (3 + 1i*sqrt(2)) / 44;
+#
+a = -1+0i; b = sqrt(2)+1;
+for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(5/8, 1/2) * (sqrt(2) + 1) * (1 + 1i*sqrt(2)) / 12;
+
 
 ###
 a = -1+0i; b = sqrt(2)/2;
@@ -93,6 +117,11 @@ beta(3/4, 1/2) * (sqrt(2) - 1) / 2^(5/4);
 a = 1 + sqrt(2) + 2^(5/4); b = 1 + sqrt(2) - 2^(5/4);
 for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 2;
+
+###
+a = 3 - sqrt(2) - 2*sqrt(2*(sqrt(2)-1))*1i; b = sqrt(2)+1;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(7/8, 1/4) * sqrt(2) / 4 * (sqrt(2) + 1i*sqrt(sqrt(2)-1));
 
 
 ### Other Values:
