@@ -324,6 +324,35 @@ sqrt(2)/4 + 1/2 + 1i * sqrt(2)/4;
 
 ### Ideas:
 
+### Gen: Translation
+# Note: does NOT scale anymore;
+a = 1; b = pi/3; b0=b;
+for(i in 1:6) { tmp = (a+b) / 2; b = ((a+1)*(b+1))^(1/2) - 1; a = tmp; print(a, 14); }
+a0 = a; a = 1; b = (b0+1)/2; # Relation to A-G;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a*2 - 1 - a0;
+
+###
+a = 1; b = 2*sqrt(2) - 1;
+for(i in 1:6) { tmp = (a+b) / 2; b = ((a+1)*(b+1))^(1/2) - 1; a = tmp; print(a, 14); }
+beta(3/4, 1/2) - 1;
+
+###
+a = 1; b = sqrt(2) - 1;
+for(i in 1:6) { tmp = (a+b) / 2; b = ((a+1)*(b+1))^(1/2) - 1; a = tmp; print(a, 14); }
+beta(3/4, 3/4) - 1;
+
+###
+a = 1; b = 3/2*sqrt(2) - 1;
+for(i in 1:6) { tmp = (a+b) / 2; b = ((a+1)*(b+1))^(1/2) - 1; a = tmp; print(a, 14); }
+a0 = a; a = 1; b = 1/2; # Relation to A-G;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a * sqrt(2)*2 - 1 - a0;
+a = 1; b = 3/4 * sqrt(2); # Relation to A-G;
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a * 2 - 1 - a0;
+
+
 ###
 a = 1; b = 3/2;
 for(i in 1:6) { mg = sqrt(a*b); a = (a+b+mg)/3; b = mg; print(a, 14); }
