@@ -85,6 +85,11 @@ for(i in 1:7) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) / 10 * (1+2i);
 
 ###
+a = -1+0i; b = sqrt(2)/2;
+for(i in 1:7) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+beta(3/4, 3/4) / 26 * (3 + 2i);
+
+###
 a = -1+0i; b = sqrt(2)-1;
 for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(5/8, 1/2) * (3 + 1i*sqrt(2)) / 44;
@@ -92,12 +97,6 @@ beta(5/8, 1/2) * (3 + 1i*sqrt(2)) / 44;
 a = -1+0i; b = sqrt(2)+1;
 for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(5/8, 1/2) * (sqrt(2) + 1) * (1 + 1i*sqrt(2)) / 12;
-
-
-###
-a = -1+0i; b = sqrt(2)/2;
-for(i in 1:9) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
-beta(3/4, 3/4) / 26 * (3 + 2i);
 
 
 ### [Iteration 2 w. scaling]
@@ -174,15 +173,19 @@ for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(1/4, 1/4) / (2*pi);
 
 ###
+a = 1; b = sqrt(2)/2;
+for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(1/4, 1/2) / (2*pi);
+
+###
 a = 1; b = sqrt(2) - 1;
 for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(3/8, 1/2) / (2*pi);
-
-### [scaling of previous]
+# [scaling of previous]
 a = 1; b = sqrt(2) + 1;
 for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(3/8, 1/2) * (sqrt(2) + 1) / (2*pi);
-#
+# Iter +1;
 a = sqrt(2); b = sqrt(sqrt(2) + 1);
 for(i in 1:6) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(3/8, 1/2) * (sqrt(2) + 1) / (2*pi);
@@ -206,6 +209,11 @@ beta(1/4, 1/2) / (2*pi) * (1+2i);
 a = -1+0i; b = sqrt(2) - 1;
 for(i in 1:7) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
 beta(3/8, 1/2) / (2*pi) * (1 + 1i*sqrt(2));
+
+###
+a = -1+0i; b = sqrt(2) + 1;
+for(i in 1:7) { tmp = 2 / (1/a+1/b); b = sqrt(a*b); a = tmp; print(a, 14); }
+beta(3/8, 1/2) / (2*pi) * (sqrt(2) + 1) * (3 + 1i*sqrt(2));
 
 
 #######################
@@ -234,6 +242,15 @@ for(i in 1:6) { tmp = 2 / (1/a+1/b); b = (a+b)/2; a = tmp; print(a, 14); }
 #############
 ### Mixed ###
 
+### Gen: Relations
+a = 1/pi; b = exp(-1/2); # a = 2/pi; b = sqrt(3);
+a0 = a; b0 = b;
+for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+v0 = a; a = sqrt(a0); b = sqrt(b0);
+for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
+a - sqrt(v0);
+
+
 ###
 a = 1; b = 2;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
@@ -242,6 +259,7 @@ beta(3/4, 3/4)^2 / 2;
 a = 1/sqrt(2); b = sqrt(2);
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
 beta(3/4, 1/2) * beta(3/4, 3/4) / 4;
+beta(3/4, 1/2)^2 / sqrt(2) / 4;
 #
 a = 1; b = 1/2;
 for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
@@ -267,15 +285,7 @@ for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a
 beta(3/4, 3/4)^2 * (sqrt(2)-1) / 2;
 
 
-### Gen: Relations
-a = 1/pi; b = exp(-1/2); # a = 2/pi; b = sqrt(3);
-a0 = a; b0 = b;
-for(i in 1:6) { tmp = (a+b + 2*sqrt(a*b)) / 4; b = (a*b)^(1/2); a = tmp; print(a, 14); }
-v0 = a; a = sqrt(a0); b = sqrt(b0);
-for(i in 1:6) { tmp = (a+b) / 2; b = (a*b)^(1/2); a = tmp; print(a, 14); }
-a - sqrt(v0);
-
-
+#################
 ### Mixed w. Diff
 
 ### Gen:
@@ -313,6 +323,16 @@ sqrt(2)/4 + 1/2 + 1i * sqrt(2)/4;
 #################
 
 ### Ideas:
+
+###
+a = 1; b = 3/2;
+for(i in 1:6) { mg = sqrt(a*b); a = (a+b+mg)/3; b = mg; print(a, 14); }
+
+###
+a = 1; b = 2;
+for(i in 1:6) { mg = sqrt(a*b); s = a+b; a = (s+2*mg)/4; b = s/2; print(a, 14); }
+# TODO
+
 
 ###
 a = 1; b = 3/4 * sqrt(2);
